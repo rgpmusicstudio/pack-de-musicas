@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pack de Músicas — Protótipo Local</title>
+  <title>RGP Music Studio — Pack de Músicas</title>
   <!-- Fonte Inter para leitura clara e moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,12 +85,12 @@
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">PACK DE MÚSICAS</span>
+            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">RGP MUSIC STUDIO</span>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
-              Protótipo de Teste Local
+              Pack de Músicas
             </span>
           </div>
-          <p class="text-xs text-slate-400">Roda direto no navegador • Sem custo de hospedagem</p>
+          <p class="text-xs text-slate-400">Seleções exclusivas organizadas por estilo e volume</p>
         </div>
       </div>
 
@@ -563,6 +563,9 @@
                     0 faixas incluídas
                   </span>
                 </div>
+                <div id="detail-pack-cover-wrap" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden border border-slate-800 bg-navy-950 mb-3">
+                  <img id="detail-pack-cover-img" src="" alt="" class="w-full h-full object-cover" />
+                </div>
                 <h2 id="detail-pack-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   Título do Pack
                 </h2>
@@ -847,6 +850,38 @@
         ]
       },
       {
+        id: 'pack-romanticas-internacionais-vol-01',
+        module: 'pack-musicas',
+        categoryId: 'flash-back',
+        title: 'Românticas Inesquecíveis — Internacionais Vol. 01',
+        badge: 'VOL. 01 • 20 FAIXAS',
+        coverUrl: 'capa-romanticas-internacionais-vol-01.jpg',
+        summary: 'Coletânea especial com 20 clássicos românticos internacionais dos anos 80 e 90 selecionados pelo RGP Music Studio.',
+        downloadUrl: 'https://drive.google.com/drive/folders/13PUqrc435mTjR2Fc3iNRMH6n0pJiwZFb?usp=sharing',
+        tracks: [
+          { id: 'tr-rom-01', title: '001 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rom-02', title: '002 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rom-03', title: '003 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
+          { id: 'tr-rom-04', title: '004 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
+          { id: 'tr-rom-05', title: '005 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
+          { id: 'tr-rom-06', title: '006 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rom-07', title: '007 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rom-08', title: '008 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
+          { id: 'tr-rom-09', title: '009 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
+          { id: 'tr-rom-10', title: '010 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
+          { id: 'tr-rom-11', title: '011 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rom-12', title: '012 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rom-13', title: '013 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
+          { id: 'tr-rom-14', title: '014 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
+          { id: 'tr-rom-15', title: '015 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
+          { id: 'tr-rom-16', title: '016 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rom-17', title: '017 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rom-18', title: '018 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
+          { id: 'tr-rom-19', title: '019 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
+          { id: 'tr-rom-20', title: '020 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' }
+        ]
+      },
+      {
         id: 'pack-flashback-classicos',
         module: 'pack-musicas',
         categoryId: 'flash-back',
@@ -931,7 +966,7 @@
        ===================================================================== */
     let packsData = loadPacksData();
     let currentModule = 'pack-musicas';
-    let currentCategory = 'eletronicas';
+    let currentCategory = 'flash-back';
     let currentTab = 'musicas';
     let selectedPackId = null;
     let searchQuery = '';
@@ -1272,10 +1307,16 @@
         const packCategory = CATEGORIES.find((c) => c.id === pack.categoryId);
         const catLabel = packCategory ? packCategory.label : 'Estilo';
         const hasLink = Boolean((pack.downloadUrl || '').trim());
+        const coverHtml = pack.coverUrl
+          ? `<div class="mb-4 overflow-hidden rounded-xl border border-slate-800 bg-navy-950 aspect-square">
+               <img src="${escapeHtmlAttr(pack.coverUrl)}" alt="${escapeHtmlAttr(pack.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300" loading="lazy" />
+             </div>`
+          : '';
 
         return `
           <article class="rounded-2xl bg-navy-900 border border-slate-800 hover:border-cyan-400/50 p-5 flex flex-col justify-between transition">
             <div>
+              ${coverHtml}
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
                   ${escapeHtml(pack.badge)}
@@ -1298,7 +1339,7 @@
               <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>${pack.tracks.length} faixa(s)</span>
                 <span class="${hasLink ? 'text-emerald-300 font-medium' : 'text-slate-400'}">
-                  ${hasLink ? 'Link configurado' : 'Modo teste local'}
+                  ${hasLink ? 'Disponível no Drive' : 'Modo teste local'}
                 </span>
               </div>
 
@@ -1331,6 +1372,18 @@
       document.getElementById('detail-badge').textContent = pack.badge;
       document.getElementById('detail-track-count').textContent = `${pack.tracks.length} faixa(s) incluída(s)`;
       document.getElementById('detail-pack-title').textContent = pack.title;
+      const coverWrap = document.getElementById('detail-pack-cover-wrap');
+      const coverImg = document.getElementById('detail-pack-cover-img');
+      if (coverWrap && coverImg) {
+        if (pack.coverUrl) {
+          coverImg.src = pack.coverUrl;
+          coverImg.alt = pack.title;
+          coverWrap.classList.remove('hidden');
+        } else {
+          coverImg.src = '';
+          coverWrap.classList.add('hidden');
+        }
+      }
       document.getElementById('detail-pack-description').textContent = pack.summary;
 
       const cleanUrl = (pack.downloadUrl || '').trim();
