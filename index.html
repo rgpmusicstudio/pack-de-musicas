@@ -1546,10 +1546,10 @@
         // Segurança de parada automática após 5 segundos
         synthTimer = setTimeout(() => {
           if (playingTrackId) stopPreview();
-        }, 5000);
+        }, 30000);
       } catch (err) {
         console.warn('Erro na prévia Web Audio API:', err);
-        synthTimer = setTimeout(() => stopPreview(), 3000);
+        synthTimer = setTimeout(() => stopPreview(), 30000);
       }
     }
 
