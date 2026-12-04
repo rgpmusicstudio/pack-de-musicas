@@ -859,8 +859,8 @@
         summary: 'Coletânea especial com 20 clássicos românticos internacionais dos anos 80 e 90 selecionados pelo RGP Music Studio.',
         downloadUrl: 'https://drive.google.com/drive/folders/13PUqrc435mTjR2Fc3iNRMH6n0pJiwZFb?usp=sharing',
         tracks: [
-          { id: 'tr-rom-01', title: '001 - Whitney Houston - I Will Always Love You Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:30', freq: 220.0, previewUrl: '' },
-          { id: 'tr-rom-02', title: '002 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rom-01', title: '001 - Whitney Houston - I Will Always Love You - Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:30', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rom-02', title: '002 - Celine Dion - My Heart Will Go On -  Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:30', freq: 246.94, previewUrl: '' },
           { id: 'tr-rom-03', title: '003 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
           { id: 'tr-rom-04', title: '004 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
           { id: 'tr-rom-05', title: '005 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
@@ -1531,12 +1531,12 @@
         const now = audioCtx.currentTime;
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 29.5);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 4.55);
+        osc.stop(now + 30.05);
 
         synthNodes = { osc, gain };
         osc.onended = () => {
