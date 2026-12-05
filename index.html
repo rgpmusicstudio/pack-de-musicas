@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RGP Music Studio — Pack de Músicas</title>
-
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -28,16 +26,15 @@
             }
           },
           boxShadow: {
-            'card-glow': '0 16px 36px -14px rgba(1, 4, 15, 0.92)',
-            'cyan-soft': '0 0 0 1px rgba(34, 211, 238, 0.25), 0 12px 28px -10px rgba(34, 211, 238, 0.22)'
+            'card-glow': '0 16px 36px -14px rgba(1, 4, 15, 0.9)',
+            'cyan-soft': '0 0 0 1px rgba(34, 211, 238, 0.25), 0 12px 28px -10px rgba(34, 211, 238, 0.2)'
           }
         }
       }
     };
   </script>
-
   <style>
-    /* Estética base da vitrine RGP Music Studio */
+    /* Base estética escura e tipografia Inter */
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #030816;
@@ -77,40 +74,39 @@
 </head>
 <body class="min-h-screen flex flex-col bg-navy-950 text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
 
-  <!-- Elemento HTML5 <audio> nativo para reprodução das amostras por estilo -->
+  <!-- Player de áudio HTML5 nativo oculto para amostras locais em MP3 (amostras/<estilo>.mp3) -->
   <audio id="style-native-audio" preload="none" class="hidden"></audio>
 
   <!-- =====================================================================
-       VITRINE INICIAL LIMPA (ESTILO PRINT 2 — SEM BOTÕES ADM PÚBLICOS)
+       VITRINE INICIAL PÚBLICA (ESTILO PRINT 2 — ZERO EXPOSIÇÃO DE ADM)
        ===================================================================== -->
   <section id="view-vitrine" class="flex-1 flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-navy-850/80 via-navy-950 to-navy-950">
-    <!-- Cabeçalho superior da vitrine -->
+    <!-- Cabeçalho superior limpo -->
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80">
-      <!-- Clique duplo discreto na marca RGP MUSIC STUDIO abre o login ADM -->
-      <button
-        type="button"
-        data-action="go-vitrine"
-        data-admin-trigger="brand"
-        title="RGP Music Studio"
-        class="flex items-center gap-3 text-left group cursor-pointer select-none"
-      >
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 shadow-cyan-soft">
+      <div class="flex items-center gap-3 text-left select-none">
+        <div
+          data-action="go-vitrine"
+          class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 shadow-cyan-soft cursor-pointer"
+        >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-black tracking-tight text-white text-base sm:text-lg">RGP MUSIC STUDIO</span>
+            <!-- Gatilho oculto discreto por duplo clique para o administrador -->
+            <span
+              data-adm-trigger="true"
+              class="font-black tracking-tight text-white text-base sm:text-lg cursor-pointer"
+            >RGP MUSIC STUDIO</span>
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">
               Pack de Músicas
             </span>
           </div>
           <p class="text-xs text-slate-400">Amostras reais por estilo, curadoria profissional e download direto</p>
         </div>
-      </button>
+      </div>
 
-      <!-- Navegação pública limpa (sem exposição de controles ADM) -->
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -125,15 +121,15 @@
           data-action="open-studio-packs"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition shadow-sm cursor-pointer"
         >
-          Ver Packs do Estúdio
+          Abrir Packs do Estúdio
         </button>
       </div>
     </header>
 
-    <!-- Conteúdo central da vitrine: Coluna Hero à esquerda + Card de Destaque à direita -->
+    <!-- Conteúdo principal da vitrine: Hero à esquerda + Card de destaque à direita -->
     <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-1 flex flex-col justify-center space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <!-- Coluna Hero à esquerda -->
+        <!-- Coluna Hero (7 cols) -->
         <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-400/10 border border-emerald-400/25 px-3 py-1 rounded-full">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -145,7 +141,7 @@
           </h1>
 
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Confira a qualidade sonora de cada ritmo nas amostras em MP3 por estilo, ouça prévias individuais das faixas no YouTube e baixe os packs organizados pelo RGP Music Studio em arquivo master <code class="text-cyan-200">.zip</code> direto do Google Drive.
+            Confira a qualidade sonora de cada ritmo nas amostras em MP3 por estilo ou prévias individuais no YouTube e baixe diretamente os packs organizados pelo RGP Music Studio em arquivo master <code class="text-cyan-200">.zip</code>.
           </p>
 
           <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -170,7 +166,7 @@
           </div>
         </div>
 
-        <!-- Card de Destaque à direita: Românticas Inesquecíveis — Internacionais Vol. 01 -->
+        <!-- Card de Destaque à Direita (5 cols): Românticas Inesquecíveis — Internacionais Vol. 01 -->
         <div class="lg:col-span-5">
           <article
             data-action="open-pack-detail"
@@ -217,13 +213,13 @@
               </button>
             </div>
 
-            <!-- Feedback visual e link direto visível de fallback -->
+            <!-- Fallback clicável visível caso o navegador bloqueie o disparo automático -->
             <div data-download-feedback="pack-romanticas-internacionais-vol-01" class="hidden rounded-xl bg-navy-950/90 border border-emerald-400/30 p-3 text-xs space-y-1.5"></div>
           </article>
         </div>
       </div>
 
-      <!-- Demonstração Sonora por Estilo na Vitrine (HTML5 <audio> nativo) -->
+      <!-- Demonstração Sonora Real por Estilo (5 Cards com player HTML5 <audio> nativo) -->
       <section class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -231,33 +227,35 @@
               Demonstração Sonora Real
             </p>
             <h2 class="text-lg sm:text-2xl font-black text-white">
-              Ouça a Qualidade por Estilo (Amostras MP3)
+              Ouça a Qualidade por Estilo (Amostras MP3 & YouTube)
             </h2>
           </div>
 
-          <span id="vitrine-audio-status" class="text-xs text-slate-400">
-            Nenhuma amostra em reprodução
-          </span>
+          <p id="vitrine-audio-status" class="text-xs font-semibold text-slate-400">
+            Clique em ▶ em qualquer estilo para ouvir
+          </p>
         </div>
 
         <div id="vitrine-styles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- Renderizado via JavaScript -->
+          <!-- Cards de estilo renderizados via JS -->
         </div>
       </section>
     </main>
 
-    <!-- Rodapé limpo da vitrine (sem botões ADM expostos) -->
-    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>RGP Music Studio — Vitrine oficial de packs e demonstrações musicais.</span>
-      <span>Amostras em <code class="text-slate-300">amostras/&lt;estilo&gt;.mp3</code> • Curadoria RGP Music Studio.</span>
+    <!-- Rodapé limpo com gatilho discreto por duplo clique -->
+    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 select-none">
+      <span>
+        <strong data-adm-trigger="true" class="font-semibold text-slate-300 cursor-pointer">RGP MUSIC STUDIO</strong> — Vitrine oficial de packs e amostras musicais.
+      </span>
+      <span>Qualidade masterizada • Prévias rápidas e download direto.</span>
     </footer>
   </section>
 
   <!-- =====================================================================
-       CATÁLOGO / WORKSPACE & DETALHE DO PACK (20 FAIXAS + YOUTUBE INDIVIDUAL)
+       WORKSPACE / CATÁLOGO (PACKS DO ESTÚDIO, ESTILOS & DETALHE DAS 20 FAIXAS)
        ===================================================================== -->
   <section id="view-workspace" class="hidden flex-1 flex flex-col min-h-screen bg-navy-950">
-    <!-- Cabeçalho superior fixo do catálogo -->
+    <!-- Cabeçalho superior fixo -->
     <header class="sticky top-0 z-30 bg-navy-900/95 backdrop-blur border-b border-slate-800">
       <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -272,28 +270,28 @@
             </svg>
           </button>
 
-          <button
-            type="button"
-            data-action="go-vitrine"
-            data-admin-trigger="brand"
-            title="RGP Music Studio"
-            class="flex items-center gap-2.5 text-left group cursor-pointer select-none"
-          >
-            <div class="w-9 h-9 rounded-xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 group-hover:bg-cyan-400/25 transition">
+          <div class="flex items-center gap-2.5 text-left select-none">
+            <div
+              data-action="go-vitrine"
+              class="w-9 h-9 rounded-xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 hover:bg-cyan-400/25 transition cursor-pointer"
+            >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
               </svg>
             </div>
             <div class="truncate">
-              <span class="font-extrabold text-sm sm:text-base text-white tracking-tight block truncate">
+              <span
+                data-adm-trigger="true"
+                class="font-extrabold text-sm sm:text-base text-white tracking-tight block truncate cursor-pointer"
+              >
                 RGP MUSIC STUDIO
               </span>
               <span class="text-[11px] text-cyan-300/90 hidden sm:block">Pack de Músicas</span>
             </div>
-          </button>
+          </div>
         </div>
 
-        <!-- Busca instantânea -->
+        <!-- Barra de busca -->
         <div class="relative flex-1 max-w-md min-w-[170px]">
           <input
             type="search"
@@ -306,20 +304,20 @@
           </svg>
         </div>
 
-        <!-- Botão público para voltar à vitrine -->
+        <!-- Ações direitas (sem exposição de ADM) -->
         <div class="flex items-center gap-2">
           <button
             type="button"
             data-action="go-vitrine"
             class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
           >
-            Vitrine
+            Vitrine Inicial
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Corpo com Barra Lateral + Área Principal -->
+    <!-- Corpo com Barra Lateral + Conteúdo -->
     <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
       <div
         id="workspace-sidebar-backdrop"
@@ -327,7 +325,7 @@
         class="fixed inset-0 z-30 bg-black/65 hidden lg:hidden"
       ></div>
 
-      <!-- Barra lateral com estilos e amostras MP3 nativas -->
+      <!-- Barra lateral de navegação + estilos com player MP3 nativo -->
       <aside
         id="workspace-sidebar"
         class="fixed lg:static inset-y-0 left-0 z-40 w-72 shrink-0 bg-navy-900 border-r border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between pt-20 lg:pt-5 pb-5 overflow-y-auto"
@@ -359,7 +357,7 @@
               >
                 <span class="flex items-center gap-2">
                   <span>🎵</span>
-                  <span>Estilos & Catálogo</span>
+                  <span>Estilos & Packs</span>
                 </span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300">Ativo</span>
               </button>
@@ -371,10 +369,10 @@
               Estilos Musicais
             </p>
             <p class="px-2.5 mb-3 text-[11px] text-slate-400 leading-snug">
-              Filtre pelo estilo ou clique em <span class="text-cyan-300 font-bold">▶</span> para ouvir <code class="text-slate-300">amostras/*.mp3</code>.
+              Clique no estilo para filtrar ou em <span class="text-cyan-300 font-bold">▶</span> para ouvir a amostra MP3 (<code class="text-slate-300">amostras/</code>).
             </p>
             <div id="sidebar-styles-list" class="space-y-1.5">
-              <!-- Renderizado via JavaScript -->
+              <!-- Preenchido via JS -->
             </div>
           </div>
         </div>
@@ -393,9 +391,9 @@
         </div>
       </aside>
 
-      <!-- Conteúdo principal do catálogo / detalhe -->
+      <!-- Área principal do workspace -->
       <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
-        <!-- Barra de filtro de status -->
+        <!-- Barra de filtros de status -->
         <div id="workspace-filter-bar" class="rounded-2xl bg-navy-900/95 border border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold text-slate-400 mr-1">Filtrar packs:</span>
@@ -429,25 +427,25 @@
           </div>
 
           <span class="text-xs text-slate-400">
-            Pacote master <code class="text-slate-200">.zip</code> • Prévias individuais no YouTube
+            RGP Music Studio • Pacotes Masterizados
           </span>
         </div>
 
-        <!-- GRADE DE PACKS -->
+        <!-- GRADE DE PACKS DO ESTÚDIO / ESTILOS -->
         <div id="workspace-grid-view" class="space-y-6">
           <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-card-glow">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
-                  RGP Music Studio • Catálogo
+                  RGP Music Studio • Packs do Estúdio
                 </span>
-                <span class="text-xs text-slate-400">Arquivo master (.zip) + prévias individuais por faixa</span>
+                <span class="text-xs text-slate-400">Arquivo master (.zip) + repertório completo</span>
               </div>
               <h1 id="workspace-heading" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 Packs do <span class="text-cyan-400">Estúdio</span>
               </h1>
               <p id="workspace-subheading" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Abra qualquer pack para conferir todas as faixas, ouvir prévias individuais no YouTube e baixar o pacote completo (.zip) direto do Google Drive.
+                Packs selecionados e montados pelo RGP Music Studio. Abra qualquer pack para ouvir prévias direto na página ou baixar o pacote completo (.zip).
               </p>
             </div>
 
@@ -457,11 +455,11 @@
           </div>
 
           <div id="workspace-packs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            <!-- Renderizado via JavaScript -->
+            <!-- Cards renderizados via JS -->
           </div>
         </div>
 
-        <!-- DETALHE DO PACK (20 FAIXAS + PRIORIDADE NO LINK INDIVIDUAL DO YOUTUBE) -->
+        <!-- DETALHE DO PACK (EXIBE AS 20 FAIXAS, PLAYER EMBUTIDO NA PÁGINA E DOWNLOAD DO .ZIP) -->
         <div id="workspace-pack-detail" class="hidden space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <button
@@ -480,7 +478,7 @@
             </span>
           </div>
 
-          <!-- Cabeçalho do pack + Download direto do .zip -->
+          <!-- Cabeçalho do Pack + Ação Principal de Download (.zip) -->
           <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-card-glow">
             <div class="space-y-2.5 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
@@ -489,9 +487,6 @@
                 </span>
                 <span id="detail-tracks-total-label" class="text-xs font-semibold text-cyan-300">
                   20 Faixas
-                </span>
-                <span id="detail-linked-previews-badge" class="text-xs font-semibold text-slate-300">
-                  0/20 prévias individuais vinculadas
                 </span>
               </div>
 
@@ -522,37 +517,47 @@
                 <span>BAIXAR PACK COMPLETO (.ZIP)</span>
               </button>
 
-              <!-- Playlist opcional mantida apenas como atalho secundário -->
-              <a
-                id="detail-optional-playlist-link"
-                href="https://www.youtube.com/playlist?list=PLCEJ_8SzyyoY"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-850 hover:bg-navy-800 text-slate-300 border border-slate-700 transition inline-flex items-center justify-center gap-1.5"
-              >
-                <span>Playlist opcional no YouTube</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14m-4 0H5a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 002-2v-1" />
-                </svg>
-              </a>
-
               <div data-download-feedback="detail-pack" class="hidden w-full max-w-sm rounded-xl bg-navy-950 border border-emerald-400/35 p-3 text-xs space-y-1"></div>
             </div>
           </div>
 
-          <!-- Lista completa das 20 faixas priorizando prévia individual do YouTube -->
+          <!-- Atalho secundário opcional de playlist (exibido somente se preenchido no ADM) -->
+          <div id="detail-optional-playlist-card" class="hidden rounded-2xl bg-navy-900 border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-card-glow">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
+                Playlist Completa no YouTube (Atalho Extra)
+              </p>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Ouça a sequência completa ou use os botões individuais abaixo para ouvir sem sair desta página.
+              </p>
+            </div>
+            <a
+              id="detail-youtube-playlist-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-400/30 transition inline-flex items-center gap-1.5"
+            >
+              <span>Abrir Playlist no YouTube</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14m-4 0H5a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 002-2v-1" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Lista completa das 20 faixas -->
           <div class="rounded-2xl bg-navy-900 border border-slate-800 overflow-hidden shadow-card-glow">
             <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm sm:text-base font-extrabold text-white">
                 Repertório Completo do Pack
               </h3>
               <span class="text-xs text-slate-400">
-                Prévia individual do YouTube por faixa • Download completo em <code class="text-slate-200">.zip</code>
+                Prévia embutida na página • Download completo em <code class="text-slate-200">.zip</code>
               </span>
             </div>
 
             <div id="detail-tracks-container" class="divide-y divide-slate-800/80">
-              <!-- Faixas renderizadas via JavaScript -->
+              <!-- Faixas renderizadas via JS -->
             </div>
           </div>
         </div>
@@ -561,29 +566,117 @@
   </section>
 
   <!-- =====================================================================
-       MODAL DE LOGIN ADM (OCULTO POR PADRÃO — SENHA PADRÃO: rgp2026)
+       MODAL INTERNO DE PRÉVIA YOUTUBE (MANTÉM O VISITANTE NA PÁGINA)
        ===================================================================== -->
   <div
-    id="admin-login-modal"
+    id="youtube-preview-modal"
     class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="admin-login-title"
+    aria-labelledby="yt-modal-track-title"
+  >
+    <div class="w-full max-w-2xl rounded-2xl bg-navy-900 border border-cyan-400/40 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Cabeçalho do player embutido -->
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 block">
+            Prévia Sonora • RGP Music Studio
+          </span>
+          <h3 id="yt-modal-track-title" class="text-base sm:text-lg font-extrabold text-white truncate">
+            Título da Faixa
+          </h3>
+        </div>
+        <button
+          type="button"
+          data-action="close-yt-preview-modal"
+          aria-label="Fechar prévia"
+          class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-navy-850 transition cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Iframe responsivo 16:9 -->
+      <div class="relative w-full aspect-video bg-black">
+        <iframe
+          id="yt-modal-iframe"
+          src=""
+          title="Prévia da Música — RGP Music Studio"
+          class="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Barra de conversão e plano B discreto caso haja bloqueio de incorporação -->
+      <div class="px-5 py-4 bg-navy-950/95 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-1">
+          <p class="text-xs text-slate-300">
+            Gostou da qualidade? Baixe agora o pacote completo em <code class="text-cyan-300">.zip</code>.
+          </p>
+          <a
+            id="yt-modal-external-fallback"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-cyan-300 underline underline-offset-2 transition"
+          >
+            <span>Se o vídeo mostrar bloqueio de incorporação, abrir direto no YouTube</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="yt-modal-download-pack-btn"
+            data-action="download-pack"
+            data-pack-id="pack-romanticas-internacionais-vol-01"
+            class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition cursor-pointer"
+          >
+            Baixar Pack (.zip)
+          </button>
+          <button
+            type="button"
+            data-action="close-yt-preview-modal"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-navy-850 hover:bg-navy-800 text-slate-200 border border-slate-700 transition cursor-pointer"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE LOGIN DO MODO ADM (ACESSO OCULTO — SENHA PADRÃO: rgp2026)
+       ===================================================================== -->
+  <div
+    id="adm-login-modal"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adm-login-title"
   >
     <div class="w-full max-w-md rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
         <div>
-          <h2 id="admin-login-title" class="text-base font-extrabold text-white">
-            Acesso Administrativo
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">
+            Área Restrita • Administração
+          </span>
+          <h2 id="adm-login-title" class="text-base font-extrabold text-white">
+            Entrar no Modo ADM
           </h2>
-          <p class="text-xs text-slate-400">
-            Área restrita para gerenciamento de links do RGP Music Studio.
-          </p>
         </div>
         <button
           type="button"
-          data-action="close-admin-login"
-          aria-label="Fechar janela de login"
+          data-action="close-adm-login"
+          aria-label="Fechar login administrativo"
           class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-navy-850 transition cursor-pointer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -592,19 +685,19 @@
         </button>
       </div>
 
-      <form id="admin-login-form" class="p-5 space-y-4">
+      <form id="adm-login-form" class="p-5 space-y-4">
         <div class="space-y-1.5">
-          <label for="admin-password-input" class="block text-xs font-bold text-slate-200">
-            Senha de acesso
+          <label for="adm-password-input" class="block text-xs font-bold text-slate-300">
+            Senha Administrativa
           </label>
           <input
             type="password"
-            id="admin-password-input"
+            id="adm-password-input"
             autocomplete="current-password"
-            placeholder="Digite a senha administrativa"
+            placeholder="Digite a senha do painel..."
             class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-navy-950 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
           />
-          <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-400">
+          <p id="adm-login-error" class="hidden text-xs font-semibold text-rose-400">
             Senha incorreta. Tente novamente.
           </p>
         </div>
@@ -612,7 +705,7 @@
         <div class="flex items-center justify-end gap-2 pt-1">
           <button
             type="button"
-            data-action="close-admin-login"
+            data-action="close-adm-login"
             class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-850 hover:bg-navy-800 text-slate-200 border border-slate-700 transition cursor-pointer"
           >
             Cancelar
@@ -621,7 +714,7 @@
             type="submit"
             class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
           >
-            Entrar no Painel
+            Acessar Painel ADM
           </button>
         </div>
       </form>
@@ -629,43 +722,44 @@
   </div>
 
   <!-- =====================================================================
-       PAINEL / MODAL ADM COMPLETO (LINKS YOUTUBE, DRIVE .ZIP, SENHA & JSON)
+       PAINEL ADM COMPLETO (GERENCIAMENTO DE LINKS, SENHA & EXPORTAÇÃO JSON)
        ===================================================================== -->
   <div
-    id="admin-panel-modal"
+    id="adm-panel-modal"
     class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="admin-panel-title"
+    aria-labelledby="adm-panel-title"
   >
     <div class="w-full max-w-4xl rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Cabeçalho do Painel ADM -->
       <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="flex items-center gap-2">
-            <h2 id="admin-panel-title" class="text-base sm:text-lg font-extrabold text-white">
+            <h2 id="adm-panel-title" class="text-base sm:text-lg font-extrabold text-white">
               Painel ADM — RGP Music Studio
             </h2>
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
               Sessão Ativa
             </span>
           </div>
-          <p class="text-xs text-slate-400">
-            Edite links individuais do YouTube e o arquivo <code class="text-slate-300">.zip</code> do Google Drive com atualização imediata em <code class="text-slate-300">localStorage</code>.
+          <p class="text-xs text-slate-400 mt-0.5">
+            Cole links do YouTube (ID de 11 caracteres extraído automaticamente) e atualize a tela em tempo real.
           </p>
         </div>
 
         <div class="flex items-center gap-2">
           <button
             type="button"
-            data-action="lock-admin-session"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/35 transition cursor-pointer"
+            data-action="lock-adm-session"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-navy-950 transition cursor-pointer"
           >
             Bloquear Sessão
           </button>
           <button
             type="button"
-            data-action="close-admin-panel"
-            aria-label="Fechar painel ADM"
+            data-action="close-adm-panel"
+            aria-label="Fechar Painel ADM"
             class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-navy-850 transition cursor-pointer"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -675,67 +769,71 @@
         </div>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-6 text-xs sm:text-sm">
-        <!-- Seleção do pack + Google Drive (.zip) + Playlist opcional -->
+      <!-- Corpo rolável do Painel ADM -->
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Coluna Esquerda: Seleção de Pack + Google Drive (.zip) -->
           <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-3">
-            <div>
-              <label for="admin-pack-select" class="block text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+            <div class="space-y-1.5">
+              <label for="adm-pack-select" class="block text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
                 Pack Selecionado para Edição
               </label>
               <select
-                id="admin-pack-select"
-                class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-navy-900 text-white border border-slate-700 focus:outline-none focus:border-cyan-400 cursor-pointer"
-              ></select>
+                id="adm-pack-select"
+                class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white border border-slate-700 focus:outline-none focus:border-cyan-400 cursor-pointer"
+              >
+                <!-- Opções via JS -->
+              </select>
             </div>
 
-            <div>
-              <label for="admin-drive-input" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">
+            <div class="space-y-1.5">
+              <label for="adm-drive-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
                 Link ou ID do Google Drive — Pack Completo (.zip)
               </label>
               <input
                 type="text"
-                id="admin-drive-input"
-                placeholder="Ex.: 1xN4I9Cij6Au4_48aLoUtDh1OCmNOr0JC ou URL do Google Drive"
-                class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
+                id="adm-drive-input"
+                placeholder="Ex.: 1xN4I9Cij6Au4_48aLoUtDh1OCmNOr0JC"
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
               />
-              <p id="admin-drive-converted-preview" class="mt-1.5 text-[11px] text-cyan-300 break-all">
+              <p id="adm-drive-converted-preview" class="text-[11px] text-cyan-300 break-all">
                 Download direto gerado: —
               </p>
             </div>
           </div>
 
+          <!-- Coluna Direita: Playlist Opcional + Alterar Senha ADM -->
           <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-3">
-            <div>
-              <label for="admin-optional-playlist-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-1">
+            <div class="space-y-1.5">
+              <label for="adm-playlist-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
                 Playlist Opcional no YouTube (Atalho Secundário)
               </label>
               <input
                 type="url"
-                id="admin-optional-playlist-input"
+                id="adm-playlist-input"
                 placeholder="https://www.youtube.com/playlist?list=... (opcional)"
-                class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
               />
-              <p class="mt-1 text-[11px] text-slate-400">
-                Se preenchido, aparece como atalho secundário no topo do pack; cada faixa prioriza seu link individual.
+              <p class="text-[11px] text-slate-400">
+                Cada faixa abaixo prioriza seu próprio link individual no player embutido.
               </p>
             </div>
 
-            <div class="pt-1 border-t border-slate-800/80 space-y-2">
-              <label for="admin-new-password-input" class="block text-xs font-extrabold uppercase tracking-wider text-amber-300">
+            <div class="space-y-1.5 pt-1 border-t border-slate-800/80">
+              <label for="adm-new-password-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
                 Alterar Senha Administrativa
               </label>
               <div class="flex items-center gap-2">
                 <input
-                  type="text"
-                  id="admin-new-password-input"
+                  type="password"
+                  id="adm-new-password-input"
                   placeholder="Nova senha (mín. 4 caracteres)"
-                  class="flex-1 px-3 py-2 rounded-xl text-xs bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
+                  class="flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-amber-400"
                 />
                 <button
                   type="button"
-                  data-action="update-admin-password"
-                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-navy-950 transition cursor-pointer shrink-0"
+                  data-action="update-adm-password"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-navy-950 transition cursor-pointer shrink-0"
                 >
                   Atualizar Senha
                 </button>
@@ -744,65 +842,62 @@
           </div>
         </div>
 
-        <!-- Links individuais do YouTube por faixa -->
+        <!-- Exportação JSON para fixar no código-fonte -->
+        <div class="rounded-xl bg-navy-950/90 border border-cyan-400/25 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-extrabold text-cyan-300">
+              Exportar Configuração para Publicação Permanente
+            </p>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              Copie o JSON abaixo após preencher as prévias para gravar definitivamente no <code class="text-slate-300">index.html</code>.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              data-action="copy-adm-json"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-400/35 transition cursor-pointer"
+            >
+              Exportar / Copiar JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Caixa de exibição rápida do JSON exportado -->
+        <div id="adm-json-export-box" class="hidden space-y-1.5">
+          <label for="adm-json-textarea" class="block text-[11px] font-bold text-slate-300">
+            JSON Exportado (copiado para a área de transferência):
+          </label>
+          <textarea
+            id="adm-json-textarea"
+            readonly
+            rows="4"
+            class="w-full p-3 rounded-xl text-[11px] font-mono bg-navy-950 text-emerald-300 border border-slate-700 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Lista de Faixas para colar URLs do YouTube -->
         <div class="space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
               Links Individuais do YouTube por Faixa
             </h3>
-            <span id="admin-tracks-counter" class="text-xs text-slate-400">
-              0 faixas vinculadas
+            <span id="adm-valid-count-badge" class="text-xs font-bold text-slate-300">
+              0 de 20 faixas com link YouTube válido
             </span>
           </div>
 
-          <div id="admin-tracks-editor-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-            <!-- Renderizado via JavaScript -->
+          <div id="adm-tracks-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Gerado via JS -->
           </div>
-        </div>
-
-        <!-- Exportar / Copiar JSON para fixar no código final -->
-        <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200">
-                Exportar / Copiar JSON para Fixar no Código Final
-              </h3>
-              <p class="text-[11px] text-slate-400">
-                Copie ou baixe o JSON atualizado para aplicar permanentemente no <code class="text-slate-300">index.html</code> ao publicar.
-              </p>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                data-action="copy-admin-json"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-400/30 transition cursor-pointer"
-              >
-                Copiar JSON
-              </button>
-              <button
-                type="button"
-                data-action="download-admin-json"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-850 hover:bg-navy-800 text-emerald-300 border border-emerald-400/30 transition cursor-pointer"
-              >
-                Baixar .json
-              </button>
-            </div>
-          </div>
-
-          <textarea
-            id="admin-json-export-area"
-            rows="6"
-            readonly
-            class="w-full p-3 rounded-xl text-[11px] font-mono bg-navy-900 text-slate-200 border border-slate-800 focus:outline-none"
-          ></textarea>
         </div>
       </div>
 
-      <div class="px-5 py-4 border-t border-slate-800 bg-navy-950/80 flex flex-wrap items-center justify-between gap-3">
+      <!-- Rodapé do Painel ADM -->
+      <div class="px-5 py-4 border-t border-slate-800 bg-navy-950/90 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          data-action="reset-admin-defaults"
+          data-action="reset-adm-defaults"
           class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer"
         >
           Restaurar Padrão
@@ -811,15 +906,15 @@
         <div class="flex items-center gap-2">
           <button
             type="button"
-            data-action="close-admin-panel"
+            data-action="close-adm-panel"
             class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-850 hover:bg-navy-800 text-slate-200 border border-slate-700 transition cursor-pointer"
           >
             Cancelar
           </button>
           <button
             type="button"
-            data-action="save-admin-changes"
-            class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
+            data-action="save-adm-panel"
+            class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
           >
             Salvar e Atualizar Tela
           </button>
@@ -839,12 +934,12 @@
       'use strict';
 
       /* ===================================================================
-         CONSTANTES, REPERTÓRIO DE 20 FAIXAS E DADOS INICIAIS
+         CONSTANTES, CHAVES DE ARMAZENAMENTO E DADOS BASE
          =================================================================== */
-      var STORAGE_KEY = 'rgp_music_studio_vitrine_v5';
-      var DEFAULT_PASSWORD_HASH = 'rgp2026';
+      var STORAGE_KEY = 'rgp_music_studio_config_v6';
+      var PASS_STORAGE_KEY = 'rgp_music_studio_adm_pass_v1';
+      var DEFAULT_ADM_PASS = 'rgp2026';
       var DEFAULT_DRIVE_ID = '1xN4I9Cij6Au4_48aLoUtDh1OCmNOr0JC';
-      var DEFAULT_OPTIONAL_PLAYLIST = '';
 
       var STYLES_DATA = [
         {
@@ -885,26 +980,26 @@
       ];
 
       var ROMANTICAS_20_TRACKS = [
-        { num: 1, title: 'Whitney Houston — I Will Always Love You', artist: 'Internacionais Anos 80/90' },
-        { num: 2, title: 'Bryan Adams — (Everything I Do) I Do It for You', artist: 'Internacionais Anos 80/90' },
-        { num: 3, title: 'Berlin — Take My Breath Away', artist: 'Internacionais Anos 80/90' },
-        { num: 4, title: 'Celine Dion — Because You Loved Me', artist: 'Internacionais Anos 80/90' },
-        { num: 5, title: 'Foreigner — I Want to Know What Love Is', artist: 'Internacionais Anos 80/90' },
-        { num: 6, title: 'Roxette — Listen to Your Heart', artist: 'Internacionais Anos 80/90' },
-        { num: 7, title: 'Phil Collins — Against All Odds (Take a Look at Me Now)', artist: 'Internacionais Anos 80/90' },
-        { num: 8, title: 'Air Supply — Making Love Out of Nothing at All', artist: 'Internacionais Anos 80/90' },
-        { num: 9, title: 'Richard Marx — Right Here Waiting', artist: 'Internacionais Anos 80/90' },
-        { num: 10, title: 'Chicago — Hard to Say I\'m Sorry', artist: 'Internacionais Anos 80/90' },
-        { num: 11, title: 'Mariah Carey — Hero', artist: 'Internacionais Anos 80/90' },
-        { num: 12, title: 'Scorpions — Wind of Change', artist: 'Internacionais Anos 80/90' },
-        { num: 13, title: 'Lionel Richie — Hello', artist: 'Internacionais Anos 80/90' },
-        { num: 14, title: 'Bonnie Tyler — Total Eclipse of the Heart', artist: 'Internacionais Anos 80/90' },
-        { num: 15, title: 'Cyndi Lauper — Time After Time', artist: 'Internacionais Anos 80/90' },
-        { num: 16, title: 'Chris de Burgh — The Lady in Red', artist: 'Internacionais Anos 80/90' },
-        { num: 17, title: 'George Michael — Careless Whisper', artist: 'Internacionais Anos 80/90' },
-        { num: 18, title: 'a-ha — Hunting High and Low', artist: 'Internacionais Anos 80/90' },
-        { num: 19, title: 'Elton John — Can You Feel the Love Tonight', artist: 'Internacionais Anos 80/90' },
-        { num: 20, title: 'Sinead O\'Connor — Nothing Compares 2 U', artist: 'Internacionais Anos 80/90' }
+        { num: 1, title: 'Whitney Houston — I Will Always Love You', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 2, title: 'Bryan Adams — (Everything I Do) I Do It for You', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 3, title: 'Berlin — Take My Breath Away', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 4, title: 'Celine Dion — Because You Loved Me', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 5, title: 'Foreigner — I Want to Know What Love Is', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 6, title: 'Roxette — Listen to Your Heart', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 7, title: 'Phil Collins — Against All Odds (Take a Look at Me Now)', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 8, title: 'Air Supply — Making Love Out of Nothing at All', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 9, title: 'Richard Marx — Right Here Waiting', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 10, title: 'Chicago — Hard to Say I\'m Sorry', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 11, title: 'Mariah Carey — Hero', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 12, title: 'Scorpions — Wind of Change', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 13, title: 'Lionel Richie — Hello', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 14, title: 'Bonnie Tyler — Total Eclipse of the Heart', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 15, title: 'Cyndi Lauper — Time After Time', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 16, title: 'Chris de Burgh — The Lady in Red', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 17, title: 'George Michael — Careless Whisper', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 18, title: 'a-ha — Hunting High and Low', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 19, title: 'Elton John — Can You Feel the Love Tonight', artist: 'Internacionais Anos 80/90', youtubeId: '' },
+        { num: 20, title: 'Sinead O\'Connor — Nothing Compares 2 U', artist: 'Internacionais Anos 80/90', youtubeId: '' }
       ];
 
       function buildInitialPacks() {
@@ -912,56 +1007,98 @@
           {
             id: 'pack-romanticas-internacionais-vol-01',
             styleId: 'romanticas',
-            studioPack: true,
             status: 'ready',
             title: 'Românticas Inesquecíveis — Internacionais Vol. 01',
             summary: 'Clássicos românticos internacionais dos anos 80 e 90 selecionados pelo RGP Music Studio, reunidos em pacote master .zip para download direto.',
             driveInput: DEFAULT_DRIVE_ID,
-            optionalPlaylistUrl: DEFAULT_OPTIONAL_PLAYLIST,
+            playlistUrl: '',
             tracks: ROMANTICAS_20_TRACKS.map(function (t) {
               return {
                 id: 'rom-vol01-' + String(t.num).padStart(2, '0'),
                 num: t.num,
                 title: t.title,
                 artist: t.artist,
-                youtubeUrl: ''
+                youtubeId: t.youtubeId || ''
               };
             })
           },
           {
             id: 'pack-flashback-classicos-vol-01',
             styleId: 'flash-back',
-            studioPack: true,
             status: 'ready',
             title: 'Flash Back Hits & Nostalgia — Vol. 01',
-            summary: 'Seleção nostálgica de clássicos retrô organizada por volume com download direto do pacote.',
+            summary: 'Seleção nostálgica de clássicos retrô com organização por volume e download direto do pacote.',
             driveInput: '',
-            optionalPlaylistUrl: '',
+            playlistUrl: '',
             tracks: [
-              { id: 'fb-01', num: 1, title: 'Flash Back Clássico 01', artist: 'RGP Music Studio', youtubeUrl: '' },
-              { id: 'fb-02', num: 2, title: 'Flash Back Clássico 02', artist: 'RGP Music Studio', youtubeUrl: '' },
-              { id: 'fb-03', num: 3, title: 'Flash Back Clássico 03', artist: 'RGP Music Studio', youtubeUrl: '' }
+              { id: 'fb-01', num: 1, title: 'Flash Back Clássico 01', artist: 'RGP Music Studio', youtubeId: '' },
+              { id: 'fb-02', num: 2, title: 'Flash Back Clássico 02', artist: 'RGP Music Studio', youtubeId: '' },
+              { id: 'fb-03', num: 3, title: 'Flash Back Clássico 03', artist: 'RGP Music Studio', youtubeId: '' }
             ]
           },
           {
             id: 'pack-pop-eletronica-vol-01',
             styleId: 'pop-eletronica',
-            studioPack: true,
             status: 'building',
             title: 'Pop & Eletrônica Club — Vol. 01',
             summary: 'Pack em montagem pelo RGP Music Studio com faixas de teste e estrutura pronta para publicação do arquivo .zip.',
             driveInput: '',
-            optionalPlaylistUrl: '',
+            playlistUrl: '',
             tracks: [
-              { id: 'pe-01', num: 1, title: 'Pop & Eletrônica Faixa 01', artist: 'RGP Music Studio', youtubeUrl: '' },
-              { id: 'pe-02', num: 2, title: 'Pop & Eletrônica Faixa 02', artist: 'RGP Music Studio', youtubeUrl: '' }
+              { id: 'pe-01', num: 1, title: 'Pop & Eletrônica Faixa 01', artist: 'RGP Music Studio', youtubeId: '' },
+              { id: 'pe-02', num: 2, title: 'Pop & Eletrônica Faixa 02', artist: 'RGP Music Studio', youtubeId: '' }
             ]
           }
         ];
       }
 
       /* ===================================================================
-         CONVERSÃO AUTOMÁTICA DE LINK / ID DO GOOGLE DRIVE (.ZIP)
+         EXTRATOR INTELIGENTE DE ID DO YOUTUBE (LIMPA &list=, &start_radio=)
+         =================================================================== */
+      function extractCleanYoutubeVideoId(rawInput) {
+        var val = String(rawInput || '').trim();
+        if (!val) return '';
+
+        // 1. Se já for um ID de 11 caracteres válido
+        if (/^[a-zA-Z0-9_-]{11}$/.test(val)) {
+          return val;
+        }
+
+        // 2. Padrão watch?v=<11 chars> ou &v=<11 chars>
+        var matchV = val.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+        if (matchV && matchV[1]) return matchV[1];
+
+        // 3. Padrão youtu.be/<11 chars>
+        var matchShort = val.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        if (matchShort && matchShort[1]) return matchShort[1];
+
+        // 4. Padrão /embed/<11 chars>
+        var matchEmbed = val.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+        if (matchEmbed && matchEmbed[1]) return matchEmbed[1];
+
+        // 5. Padrão /shorts/<11 chars>
+        var matchShorts = val.match(/\/shorts\/([a-zA-Z0-9_-]{11})/);
+        if (matchShorts && matchShorts[1]) return matchShorts[1];
+
+        // 6. Padrão /live/<11 chars>
+        var matchLive = val.match(/\/live\/([a-zA-Z0-9_-]{11})/);
+        if (matchLive && matchLive[1]) return matchLive[1];
+
+        return '';
+      }
+
+      function buildYoutubeWatchUrl(videoId) {
+        var cleanId = extractCleanYoutubeVideoId(videoId);
+        return cleanId ? 'https://www.youtube.com/watch?v=' + cleanId : '';
+      }
+
+      function buildYoutubeEmbedUrl(videoId) {
+        var cleanId = extractCleanYoutubeVideoId(videoId);
+        return cleanId ? 'https://www.youtube.com/embed/' + cleanId + '?autoplay=1&rel=0' : '';
+      }
+
+      /* ===================================================================
+         CONVERSÃO AUTOMÁTICA DO GOOGLE DRIVE PARA DOWNLOAD DIRETO (.ZIP)
          =================================================================== */
       function extractGoogleDriveId(rawValue) {
         var val = String(rawValue || '').trim();
@@ -993,120 +1130,112 @@
         return trimmed;
       }
 
-      function isValidYoutubeUrl(rawUrl) {
-        var u = String(rawUrl || '').trim();
-        if (!u) return false;
-        return /^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(u);
+      /* ===================================================================
+         PERSISTÊNCIA LOCAL (LOCALSTORAGE) E SENHA ADM
+         =================================================================== */
+      function getAdmPassword() {
+        try {
+          var saved = window.localStorage.getItem(PASS_STORAGE_KEY);
+          return saved && saved.trim().length >= 4 ? saved.trim() : DEFAULT_ADM_PASS;
+        } catch (e) {
+          return DEFAULT_ADM_PASS;
+        }
       }
 
-      /* ===================================================================
-         PERSISTÊNCIA SEGURA EM LOCALSTORAGE
-         =================================================================== */
-      function loadPersistedData() {
-        var fallback = {
-          password: DEFAULT_PASSWORD_HASH,
-          packs: buildInitialPacks()
-        };
+      function setAdmPassword(newPass) {
+        try {
+          window.localStorage.setItem(PASS_STORAGE_KEY, newPass);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
 
+      function loadPacksFromStorage() {
+        var defaults = buildInitialPacks();
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fallback;
+          if (!raw) return defaults;
           var parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return fallback;
+          if (!parsed || !Array.isArray(parsed.packs)) return defaults;
 
-          var password = typeof parsed.password === 'string' && parsed.password.length >= 4
-            ? parsed.password
-            : DEFAULT_PASSWORD_HASH;
-
-          var defaults = buildInitialPacks();
-          var mergedPacks = defaults.map(function (defPack) {
-            var savedPack = null;
-            if (Array.isArray(parsed.packs)) {
-              for (var i = 0; i < parsed.packs.length; i++) {
-                if (parsed.packs[i] && parsed.packs[i].id === defPack.id) {
-                  savedPack = parsed.packs[i];
-                  break;
-                }
+          return defaults.map(function (defPack) {
+            var saved = null;
+            for (var i = 0; i < parsed.packs.length; i++) {
+              if (parsed.packs[i] && parsed.packs[i].id === defPack.id) {
+                saved = parsed.packs[i];
+                break;
               }
             }
-            if (!savedPack) return defPack;
+            if (!saved) return defPack;
 
-            var driveInput = typeof savedPack.driveInput === 'string'
-              ? savedPack.driveInput.trim()
+            var driveInput = typeof saved.driveInput === 'string' && saved.driveInput.trim()
+              ? saved.driveInput.trim()
               : defPack.driveInput;
 
-            var optionalPlaylistUrl = typeof savedPack.optionalPlaylistUrl === 'string'
-              ? savedPack.optionalPlaylistUrl.trim()
-              : defPack.optionalPlaylistUrl;
+            var playlistUrl = typeof saved.playlistUrl === 'string'
+              ? saved.playlistUrl.trim()
+              : defPack.playlistUrl;
 
             var savedTracksMap = {};
-            if (Array.isArray(savedPack.tracks)) {
-              savedPack.tracks.forEach(function (st) {
+            if (Array.isArray(saved.tracks)) {
+              saved.tracks.forEach(function (st) {
                 if (st && st.id) savedTracksMap[st.id] = st;
               });
             }
 
             var mergedTracks = defPack.tracks.map(function (dt) {
               var st = savedTracksMap[dt.id];
+              var rawYt = st ? (st.youtubeId || st.youtubeUrl || '') : dt.youtubeId;
               return {
                 id: dt.id,
                 num: dt.num,
                 title: dt.title,
                 artist: dt.artist,
-                youtubeUrl: st && typeof st.youtubeUrl === 'string' ? st.youtubeUrl.trim() : ''
+                youtubeId: extractCleanYoutubeVideoId(rawYt)
               };
             });
 
             return {
               id: defPack.id,
               styleId: defPack.styleId,
-              studioPack: defPack.studioPack,
               status: defPack.status,
               title: defPack.title,
               summary: defPack.summary,
               driveInput: driveInput,
-              optionalPlaylistUrl: optionalPlaylistUrl,
+              playlistUrl: playlistUrl,
               tracks: mergedTracks
             };
           });
-
-          return {
-            password: password,
-            packs: mergedPacks
-          };
         } catch (err) {
-          return fallback;
+          return defaults;
         }
       }
 
-      function persistDataToStorage() {
+      function savePacksToStorage() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            password: state.adminPassword,
-            packs: state.packs
-          }));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ packs: state.packs }));
           return true;
         } catch (err) {
-          showToast('Não foi possível salvar no localStorage neste navegador.', 'warn');
+          showToast('Aviso: não foi possível gravar no localStorage deste navegador.', 'warn');
           return false;
         }
       }
 
       /* ===================================================================
-         ESTADO DA APLICAÇÃO
+         ESTADO GLOBAL DA APLICAÇÃO
          =================================================================== */
-      var initialData = loadPersistedData();
       var state = {
-        adminPassword: initialData.password,
-        adminAuthenticated: false,
-        packs: initialData.packs,
+        packs: loadPacksFromStorage(),
         currentView: 'vitrine', // 'vitrine' | 'workspace'
         workspaceMode: 'studio', // 'studio' | 'styles' | 'detail'
         selectedStyleId: null,
         selectedPackId: 'pack-romanticas-internacionais-vol-01',
-        statusFilter: 'all', // 'all' | 'ready' | 'building'
+        statusFilter: 'all',
         searchQuery: '',
-        playingStyleId: null
+        playingStyleId: null,
+        admUnlocked: false,
+        admEditingPackId: 'pack-romanticas-internacionais-vol-01'
       };
 
       function getPackById(packId) {
@@ -1121,7 +1250,7 @@
       }
 
       /* ===================================================================
-         CONTROLE DE NAVEGAÇÃO (VITRINE / CATÁLOGO / DETALHE)
+         NAVEGAÇÃO ENTRE VITRINE, WORKSPACE E DETALHE DO PACK
          =================================================================== */
       function showVitrineView() {
         state.currentView = 'vitrine';
@@ -1138,11 +1267,12 @@
         var opts = options || {};
         state.currentView = 'workspace';
         if (opts.mode) state.workspaceMode = opts.mode;
-        if (opts.hasOwnProperty('styleId')) state.selectedStyleId = opts.styleId;
+        if (Object.prototype.hasOwnProperty.call(opts, 'styleId')) state.selectedStyleId = opts.styleId;
         if (opts.packId) state.selectedPackId = opts.packId;
         if (opts.statusFilter) state.statusFilter = opts.statusFilter;
 
         closeMobileSidebar();
+
         var vitrineEl = document.getElementById('view-vitrine');
         var workspaceEl = document.getElementById('view-workspace');
         if (vitrineEl) vitrineEl.classList.add('hidden');
@@ -1153,10 +1283,31 @@
       }
 
       function openPackDetailView(packId) {
-        var pack = getPackById(packId || 'pack-romanticas-internacionais-vol-01');
+        var targetPack = getPackById(packId || 'pack-romanticas-internacionais-vol-01');
         enterWorkspace({
           mode: 'detail',
-          packId: pack.id
+          packId: targetPack.id
+        });
+      }
+
+      function openStudioPacksView() {
+        enterWorkspace({
+          mode: 'studio',
+          styleId: null
+        });
+      }
+
+      function openStylesCatalogView(styleId) {
+        enterWorkspace({
+          mode: 'styles',
+          styleId: styleId || null
+        });
+      }
+
+      function backFromPackDetail() {
+        enterWorkspace({
+          mode: 'studio',
+          styleId: null
         });
       }
 
@@ -1181,7 +1332,7 @@
       }
 
       /* ===================================================================
-         PLAYER HTML5 <audio> NATIVO PARA AMOSTRAS POR ESTILO
+         PLAYER HTML5 <audio> NATIVO PARA AMOSTRAS LOCAIS (amostras/*.mp3)
          =================================================================== */
       function toggleStyleAudioSample(styleId) {
         var audioEl = document.getElementById('style-native-audio');
@@ -1199,24 +1350,25 @@
         if (state.playingStyleId === styleId && !audioEl.paused) {
           audioEl.pause();
           state.playingStyleId = null;
-          updateAudioStatusLabels();
+          updateAudioIndicators('Amostra MP3: nenhuma tocando');
           return;
         }
 
         state.playingStyleId = styleId;
         audioEl.src = styleObj.audioFile;
-        updateAudioStatusLabels('Carregando ' + styleObj.audioFile + '...');
+        updateAudioIndicators('Carregando ' + styleObj.audioFile + '...');
 
         var playPromise = audioEl.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise.then(function () {
-            updateAudioStatusLabels('Tocando: ' + styleObj.label + ' (' + styleObj.audioFile + ')');
+            updateAudioIndicators('Tocando: ' + styleObj.label + ' (' + styleObj.audioFile + ')');
           }).catch(function () {
-            updateAudioStatusLabels('Amostra ' + styleObj.audioFile + ' indisponível no navegador.');
-            showToast('Não foi possível tocar ' + styleObj.audioFile + '. Confira o arquivo em amostras/.', 'warn');
+            state.playingStyleId = null;
+            updateAudioIndicators('Amostra ' + styleObj.audioFile + ' indisponível no momento.');
+            showToast('Não foi possível reproduzir ' + styleObj.audioFile + '. Verifique se o arquivo MP3 está na pasta amostras/.', 'warn');
           });
         } else {
-          updateAudioStatusLabels('Amostra: ' + styleObj.audioFile);
+          updateAudioIndicators('Tocando: ' + styleObj.label);
         }
       }
 
@@ -1229,81 +1381,141 @@
           } catch (e) {}
         }
         state.playingStyleId = null;
-        updateAudioStatusLabels('Nenhuma amostra em reprodução');
+        updateAudioIndicators('Amostra MP3: nenhuma tocando');
       }
 
-      function updateAudioStatusLabels(customText) {
-        var vitrineStatus = document.getElementById('vitrine-audio-status');
-        var sidebarStatus = document.getElementById('sidebar-audio-status');
-        var text = customText || (state.playingStyleId
-          ? 'Tocando amostra: amostras/' + state.playingStyleId + '.mp3'
-          : 'Nenhuma amostra em reprodução');
+      function updateAudioIndicators(customMessage) {
+        var statusSidebar = document.getElementById('sidebar-audio-status');
+        var statusVitrine = document.getElementById('vitrine-audio-status');
 
-        if (vitrineStatus) vitrineStatus.textContent = text;
-        if (sidebarStatus) sidebarStatus.textContent = 'Amostra MP3: ' + text;
+        if (statusSidebar) {
+          statusSidebar.textContent = customMessage || (state.playingStyleId ? 'Tocando amostra MP3...' : 'Amostra MP3: nenhuma tocando');
+        }
+        if (statusVitrine) {
+          statusVitrine.textContent = customMessage || (state.playingStyleId ? 'Tocando amostra MP3...' : 'Clique em ▶ em qualquer estilo para ouvir');
+        }
 
-        var icons = document.querySelectorAll('[data-style-play-indicator]');
-        icons.forEach(function (el) {
+        var allPlayIcons = document.querySelectorAll('[data-style-play-indicator]');
+        allPlayIcons.forEach(function (el) {
           var id = el.getAttribute('data-style-play-indicator');
-          el.textContent = state.playingStyleId === id ? '❚❚' : '▶';
+          var isPlaying = state.playingStyleId === id;
+          el.textContent = isPlaying ? '❚❚' : '▶';
         });
       }
 
       /* ===================================================================
-         DOWNLOAD DIRETO DO GOOGLE DRIVE (.ZIP) COM FEEDBACK E FALLBACK
+         MODAL INTERNO DE PRÉVIA YOUTUBE (MANTÉM O CLIENTE NA PÁGINA)
          =================================================================== */
-      function triggerPackDirectDownload(packId) {
-        var pack = getPackById(packId || 'pack-romanticas-internacionais-vol-01');
-        var directUrl = buildDirectDriveDownloadUrl(pack.driveInput || DEFAULT_DRIVE_ID);
-
-        if (!directUrl) {
-          showToast('Nenhum link do Google Drive configurado para este pack.', 'warn');
+      function openYoutubePreviewModal(packId, trackId) {
+        var pack = getPackById(packId);
+        var track = null;
+        for (var i = 0; i < pack.tracks.length; i++) {
+          if (pack.tracks[i].id === trackId) {
+            track = pack.tracks[i];
+            break;
+          }
+        }
+        if (!track || !track.youtubeId) {
+          showToast('Prévia em breve para esta faixa.', 'info');
           return;
         }
 
-        var started = false;
-        try {
-          var tempLink = document.createElement('a');
-          tempLink.href = directUrl;
-          tempLink.target = '_blank';
-          tempLink.rel = 'noopener noreferrer';
-          tempLink.setAttribute('download', '');
-          document.body.appendChild(tempLink);
-          tempLink.click();
-          document.body.removeChild(tempLink);
-          started = true;
-        } catch (err) {
-          started = false;
+        // Pausa amostra MP3 local se estiver tocando para não sobrepor áudio
+        stopStyleAudioSample();
+
+        var cleanId = extractCleanYoutubeVideoId(track.youtubeId);
+        var embedUrl = buildYoutubeEmbedUrl(cleanId);
+        var watchUrl = buildYoutubeWatchUrl(cleanId);
+
+        var modal = document.getElementById('youtube-preview-modal');
+        var titleEl = document.getElementById('yt-modal-track-title');
+        var iframeEl = document.getElementById('yt-modal-iframe');
+        var fallbackLink = document.getElementById('yt-modal-external-fallback');
+        var dlBtn = document.getElementById('yt-modal-download-pack-btn');
+
+        if (titleEl) {
+          titleEl.textContent = String(track.num).padStart(2, '0') + ' — ' + track.title;
+        }
+        if (iframeEl) {
+          iframeEl.src = embedUrl;
+        }
+        if (fallbackLink) {
+          fallbackLink.href = watchUrl;
+        }
+        if (dlBtn) {
+          dlBtn.setAttribute('data-pack-id', pack.id);
+        }
+        if (modal) {
+          modal.classList.remove('hidden');
+        }
+      }
+
+      function closeYoutubePreviewModal() {
+        var modal = document.getElementById('youtube-preview-modal');
+        var iframeEl = document.getElementById('yt-modal-iframe');
+        if (iframeEl) {
+          iframeEl.src = '';
+        }
+        if (modal) {
+          modal.classList.add('hidden');
+        }
+      }
+
+      /* ===================================================================
+         DOWNLOAD DIRETO DO GOOGLE DRIVE (.ZIP) COM FALLBACK VISÍVEL
+         =================================================================== */
+      function triggerPackDirectDownload(packId) {
+        var pack = getPackById(packId || 'pack-romanticas-internacionais-vol-01');
+        var directUrl = buildDirectDriveDownloadUrl(pack.driveInput);
+
+        if (!directUrl) {
+          showToast('Link de download deste pack ainda não foi disponibilizado.', 'warn');
+          return;
         }
 
-        if (!started) {
+        var triggered = false;
+        try {
+          var linkEl = document.createElement('a');
+          linkEl.href = directUrl;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+          linkEl.setAttribute('download', '');
+          document.body.appendChild(linkEl);
+          linkEl.click();
+          document.body.removeChild(linkEl);
+          triggered = true;
+        } catch (err) {
+          triggered = false;
+        }
+
+        if (!triggered) {
           try {
             window.open(directUrl, '_blank', 'noopener,noreferrer');
           } catch (e) {}
         }
 
-        renderDownloadFeedback(pack.id, directUrl);
-        showToast('Download direto (.zip) acionado para "' + pack.title + '".', 'success');
+        renderDownloadFeedbackBoxes(pack.id, directUrl);
+        showToast('Download direto (.zip) iniciado para "' + pack.title + '".', 'success');
       }
 
-      function renderDownloadFeedback(packId, directUrl) {
+      function renderDownloadFeedbackBoxes(packId, directUrl) {
         var boxes = document.querySelectorAll('[data-download-feedback]');
         boxes.forEach(function (box) {
-          var target = box.getAttribute('data-download-feedback');
-          if (target !== packId && target !== 'detail-pack') return;
+          var targetId = box.getAttribute('data-download-feedback');
+          if (targetId !== packId && targetId !== 'detail-pack') return;
 
           box.classList.remove('hidden');
           box.innerHTML =
-            '<div class="font-bold text-emerald-300">Download direto (.zip):</div>' +
+            '<div class="font-bold text-emerald-300">Download direto do Google Drive pronto:</div>' +
             '<a href="' + escapeHtmlAttr(directUrl) + '" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-cyan-200 underline break-all font-medium">' +
             escapeHtml(directUrl) +
             '</a>' +
-            '<div class="text-[11px] text-slate-400 pt-0.5">Se o navegador bloquear o início automático, clique no link acima para baixar o arquivo .zip.</div>';
+            '<div class="text-[11px] text-slate-400 pt-0.5">Caso o navegador bloqueie o download automático, clique no link acima para baixar o arquivo .zip diretamente.</div>';
         });
       }
 
       /* ===================================================================
-         RENDERIZAÇÃO DA VITRINE E DO CATÁLOGO
+         RENDERIZAÇÃO DA VITRINE E DO WORKSPACE
          =================================================================== */
       function renderVitrine() {
         var primaryPack = getPrimaryPack();
@@ -1402,8 +1614,8 @@
       }
 
       function renderFilterBar() {
-        var keys = ['all', 'ready', 'building'];
-        keys.forEach(function (k) {
+        var filterKeys = ['all', 'ready', 'building'];
+        filterKeys.forEach(function (k) {
           var btn = document.getElementById('filter-btn-' + k);
           if (!btn) return;
           var active = state.statusFilter === k;
@@ -1416,16 +1628,20 @@
       function getFilteredPacks() {
         var q = (state.searchQuery || '').trim().toLowerCase();
         return state.packs.filter(function (pack) {
-          if (state.statusFilter !== 'all' && pack.status !== state.statusFilter) return false;
-          if (state.selectedStyleId && pack.styleId !== state.selectedStyleId) return false;
+          if (state.statusFilter !== 'all' && pack.status !== state.statusFilter) {
+            return false;
+          }
+          if (state.selectedStyleId && pack.styleId !== state.selectedStyleId) {
+            return false;
+          }
           if (q) {
-            var matchPack = pack.title.toLowerCase().indexOf(q) !== -1 ||
-              pack.summary.toLowerCase().indexOf(q) !== -1 ||
-              pack.styleId.toLowerCase().indexOf(q) !== -1;
+            var matchTitle = pack.title.toLowerCase().indexOf(q) !== -1;
+            var matchSummary = pack.summary.toLowerCase().indexOf(q) !== -1;
+            var matchStyle = pack.styleId.toLowerCase().indexOf(q) !== -1;
             var matchTrack = pack.tracks.some(function (tr) {
               return tr.title.toLowerCase().indexOf(q) !== -1 || tr.artist.toLowerCase().indexOf(q) !== -1;
             });
-            return matchPack || matchTrack;
+            return matchTitle || matchSummary || matchStyle || matchTrack;
           }
           return true;
         });
@@ -1438,37 +1654,39 @@
         var gridEl = document.getElementById('workspace-packs-grid');
 
         if (state.selectedStyleId) {
-          var stObj = STYLES_DATA.find(function (s) { return s.id === state.selectedStyleId; });
-          if (headingEl) headingEl.innerHTML = 'Estilo: <span class="text-cyan-400">' + escapeHtml(stObj ? stObj.label : state.selectedStyleId) + '</span>';
-          if (subheadingEl) subheadingEl.textContent = 'Packs disponíveis para este estilo musical.';
+          var styleObj = STYLES_DATA.find(function (s) { return s.id === state.selectedStyleId; });
+          if (headingEl) headingEl.innerHTML = 'Estilo: <span class="text-cyan-400">' + escapeHtml(styleObj ? styleObj.label : state.selectedStyleId) + '</span>';
+          if (subheadingEl) subheadingEl.textContent = 'Packs e repertório filtrados para este estilo musical.';
         } else if (state.searchQuery) {
           if (headingEl) headingEl.innerHTML = 'Busca: <span class="text-cyan-400">"' + escapeHtml(state.searchQuery) + '"</span>';
-          if (subheadingEl) subheadingEl.textContent = 'Packs e faixas correspondentes ao termo buscado.';
+          if (subheadingEl) subheadingEl.textContent = 'Resultados encontrados nos packs e faixas do estúdio.';
         } else {
           if (headingEl) headingEl.innerHTML = 'Packs do <span class="text-cyan-400">Estúdio</span>';
-          if (subheadingEl) subheadingEl.textContent = 'Abra qualquer pack para conferir as faixas, ouvir prévias individuais no YouTube e baixar o pacote completo (.zip) direto do Google Drive.';
+          if (subheadingEl) subheadingEl.textContent = 'Packs selecionados e montados pelo RGP Music Studio. Abra qualquer pack para ouvir prévias direto na página ou baixar o pacote completo (.zip).';
         }
 
         var list = getFilteredPacks();
         if (countEl) countEl.textContent = String(list.length);
+
         if (!gridEl) return;
 
         if (list.length === 0) {
           gridEl.innerHTML =
             '<div class="col-span-full rounded-2xl bg-navy-900 border border-slate-800 p-8 text-center space-y-3">' +
               '<p class="text-base font-bold text-white">Nenhum pack encontrado com os filtros atuais</p>' +
-              '<p class="text-xs sm:text-sm text-slate-400">Altere o filtro de status ou limpe a busca para visualizar os packs.</p>' +
+              '<p class="text-xs sm:text-sm text-slate-400">Limpe a busca, remova o filtro de estilo ou selecione "Todos" no filtro de status.</p>' +
               '<button type="button" data-action="reset-workspace-filters" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer">Limpar Filtros</button>' +
             '</div>';
           return;
         }
 
         gridEl.innerHTML = list.map(function (pack) {
-          var directUrl = buildDirectDriveDownloadUrl(pack.driveInput);
           var isBuilding = pack.status === 'building';
           var statusPill = isBuilding
             ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Em montagem</span>'
             : '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">Pronto</span>';
+
+          var activePreviewsCount = pack.tracks.filter(function (t) { return Boolean(t.youtubeId); }).length;
 
           return (
             '<article class="rounded-2xl bg-navy-900 border border-slate-800 hover:border-cyan-400/45 p-5 flex flex-col justify-between gap-4 shadow-card-glow transition">' +
@@ -1480,7 +1698,7 @@
                 '<h2 class="text-lg font-extrabold text-white leading-snug">' + escapeHtml(pack.title) + '</h2>' +
                 '<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">' + escapeHtml(pack.summary) + '</p>' +
                 '<p class="text-[11px] text-slate-400">' +
-                  (directUrl ? 'Arquivo .zip pronto para download direto' : 'Arquivo .zip em preparação') +
+                  activePreviewsCount + ' de ' + pack.tracks.length + ' prévias individuais disponíveis' +
                 '</p>' +
               '</div>' +
               '<div class="space-y-2.5 pt-2 border-t border-slate-800/80">' +
@@ -1501,11 +1719,12 @@
 
       function renderPackDetail(packId) {
         var pack = getPackById(packId || 'pack-romanticas-internacionais-vol-01');
-        var stObj = STYLES_DATA.find(function (s) { return s.id === pack.styleId; });
+        var styleObj = STYLES_DATA.find(function (s) { return s.id === pack.styleId; });
         var directUrl = buildDirectDriveDownloadUrl(pack.driveInput);
+        var activePreviewsCount = pack.tracks.filter(function (t) { return Boolean(t.youtubeId); }).length;
 
         var styleBadge = document.getElementById('detail-style-badge');
-        if (styleBadge) styleBadge.textContent = stObj ? stObj.label : pack.styleId;
+        if (styleBadge) styleBadge.textContent = styleObj ? styleObj.label : pack.styleId;
 
         var statusBadge = document.getElementById('detail-status-badge');
         if (statusBadge) {
@@ -1518,17 +1737,9 @@
           }
         }
 
-        var linkedCount = 0;
-        pack.tracks.forEach(function (tr) {
-          if (isValidYoutubeUrl(tr.youtubeUrl)) linkedCount++;
-        });
-
-        var tracksTotalLabel = document.getElementById('detail-tracks-total-label');
-        if (tracksTotalLabel) tracksTotalLabel.textContent = pack.tracks.length + ' Faixas';
-
-        var linkedBadge = document.getElementById('detail-linked-previews-badge');
-        if (linkedBadge) {
-          linkedBadge.textContent = linkedCount + '/' + pack.tracks.length + ' prévias individuais no YouTube';
+        var tracksLabel = document.getElementById('detail-tracks-total-label');
+        if (tracksLabel) {
+          tracksLabel.textContent = pack.tracks.length + ' Faixas  •  ' + activePreviewsCount + '/' + pack.tracks.length + ' prévias individuais no YouTube';
         }
 
         var titleEl = document.getElementById('detail-pack-title');
@@ -1541,57 +1752,56 @@
         if (urlPreviewEl) {
           urlPreviewEl.textContent = directUrl
             ? 'Link direto (.zip): ' + directUrl
-            : 'Link direto (.zip): ainda não vinculado';
+            : 'Pacote master .zip em preparação.';
         }
 
         var masterBtn = document.getElementById('detail-download-master-btn');
-        if (masterBtn) masterBtn.setAttribute('data-pack-id', pack.id);
+        if (masterBtn) {
+          masterBtn.setAttribute('data-pack-id', pack.id);
+        }
 
-        // Playlist opcional mantida apenas como atalho secundário quando configurada
-        var optPlaylistEl = document.getElementById('detail-optional-playlist-link');
-        if (optPlaylistEl) {
-          var optUrl = (pack.optionalPlaylistUrl || '').trim();
-          if (optUrl) {
-            optPlaylistEl.href = optUrl;
-            optPlaylistEl.classList.remove('hidden');
-            optPlaylistEl.classList.add('inline-flex');
+        var playlistCard = document.getElementById('detail-optional-playlist-card');
+        var playlistLink = document.getElementById('detail-youtube-playlist-link');
+        if (playlistCard && playlistLink) {
+          if (pack.playlistUrl && pack.playlistUrl.trim()) {
+            playlistLink.href = pack.playlistUrl.trim();
+            playlistCard.classList.remove('hidden');
           } else {
-            optPlaylistEl.classList.add('hidden');
-            optPlaylistEl.classList.remove('inline-flex');
+            playlistCard.classList.add('hidden');
           }
         }
 
-        var container = document.getElementById('detail-tracks-container');
-        if (!container) return;
+        var tracksContainer = document.getElementById('detail-tracks-container');
+        if (!tracksContainer) return;
 
-        container.innerHTML = pack.tracks.map(function (track) {
-          var hasIndividualYoutube = isValidYoutubeUrl(track.youtubeUrl);
+        tracksContainer.innerHTML = pack.tracks.map(function (track) {
+          var hasYoutube = Boolean(track.youtubeId);
 
-          var previewControlHtml = hasIndividualYoutube
-            ? '<a href="' + escapeHtmlAttr(track.youtubeUrl.trim()) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition inline-flex items-center gap-1.5">' +
+          var previewButtonHtml = hasYoutube
+            ? '<button type="button" data-action="open-yt-preview" data-pack-id="' + escapeHtmlAttr(pack.id) + '" data-track-id="' + escapeHtmlAttr(track.id) + '" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition inline-flex items-center gap-1.5 cursor-pointer">' +
                 '<span>Prévia YouTube</span>' +
-                '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14m-4 0H5a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 002-2v-1" /></svg>' +
-              '</a>'
-            : '<span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-950 text-slate-400 border border-slate-800">' +
-                'Prévia em breve' +
-              '</span>';
+                '<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
+              '</button>'
+            : '<span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-950 text-slate-400 border border-slate-800 select-none">Prévia em breve</span>';
 
           return (
-            '<div class="px-5 py-3.5 hover:bg-navy-850/50 transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">' +
-              '<div class="flex items-center gap-3.5 min-w-0">' +
-                '<span class="w-8 h-8 rounded-lg bg-navy-950 border border-slate-800 flex items-center justify-center text-xs font-extrabold text-cyan-300 shrink-0">' +
-                  String(track.num).padStart(2, '0') +
-                '</span>' +
-                '<div class="min-w-0">' +
-                  '<p class="text-sm font-bold text-white truncate">' + escapeHtml(track.title) + '</p>' +
-                  '<p class="text-xs text-slate-400 truncate">' + escapeHtml(track.artist) + '</p>' +
+            '<div class="px-5 py-3.5 hover:bg-navy-850/50 transition">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">' +
+                '<div class="flex items-center gap-3.5 min-w-0">' +
+                  '<span class="w-8 h-8 rounded-lg bg-navy-950 border border-slate-800 flex items-center justify-center text-xs font-extrabold text-cyan-300 shrink-0">' +
+                    String(track.num).padStart(2, '0') +
+                  '</span>' +
+                  '<div class="min-w-0">' +
+                    '<p class="text-sm font-bold text-white truncate">' + escapeHtml(track.title) + '</p>' +
+                    '<p class="text-xs text-slate-400 truncate">' + escapeHtml(track.artist) + '</p>' +
+                  '</div>' +
                 '</div>' +
-              '</div>' +
-              '<div class="flex items-center justify-end gap-2 shrink-0 pl-11 sm:pl-0">' +
-                previewControlHtml +
-                '<button type="button" data-action="download-pack" data-pack-id="' + escapeHtmlAttr(pack.id) + '" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition cursor-pointer">' +
-                  'Baixar (.zip)' +
-                '</button>' +
+                '<div class="flex items-center justify-end gap-2 shrink-0 pl-11 sm:pl-0">' +
+                  previewButtonHtml +
+                  '<button type="button" data-action="download-pack" data-pack-id="' + escapeHtmlAttr(pack.id) + '" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition cursor-pointer">' +
+                    'Baixar (.zip)' +
+                  '</button>' +
+                '</div>' +
               '</div>' +
             '</div>'
           );
@@ -1599,193 +1809,238 @@
       }
 
       /* ===================================================================
-         ACESSO ADM OCULTO (SENHA PADRÃO: rgp2026) & PAINEL DE EDIÇÃO
+         MODO ADM OCULTO: AUTENTICAÇÃO, GERENCIAMENTO DE LINKS E EXPORTAÇÃO JSON
          =================================================================== */
-      function openAdminGate() {
-        if (state.adminAuthenticated) {
-          openAdminPanelModal();
+      function triggerAdmAccess() {
+        if (state.admUnlocked) {
+          openAdmPanel();
           return;
         }
-        var loginModal = document.getElementById('admin-login-modal');
-        var pwInput = document.getElementById('admin-password-input');
-        var errEl = document.getElementById('admin-login-error');
-
+        var loginModal = document.getElementById('adm-login-modal');
+        var passInput = document.getElementById('adm-password-input');
+        var errEl = document.getElementById('adm-login-error');
         if (errEl) errEl.classList.add('hidden');
-        if (pwInput) pwInput.value = '';
+        if (passInput) passInput.value = '';
         if (loginModal) loginModal.classList.remove('hidden');
-        if (pwInput) {
-          setTimeout(function () {
-            pwInput.focus();
-          }, 40);
+        if (passInput) {
+          setTimeout(function () { passInput.focus(); }, 40);
         }
       }
 
-      function closeAdminLoginModal() {
-        var loginModal = document.getElementById('admin-login-modal');
+      function closeAdmLoginModal() {
+        var loginModal = document.getElementById('adm-login-modal');
         if (loginModal) loginModal.classList.add('hidden');
       }
 
-      function handleAdminLoginSubmit(event) {
+      function handleAdmLoginSubmit(event) {
         event.preventDefault();
-        var pwInput = document.getElementById('admin-password-input');
-        var errEl = document.getElementById('admin-login-error');
-        var typed = pwInput ? pwInput.value : '';
+        var passInput = document.getElementById('adm-password-input');
+        var errEl = document.getElementById('adm-login-error');
+        var typed = passInput ? passInput.value.trim() : '';
 
-        if (typed === state.adminPassword) {
-          state.adminAuthenticated = true;
-          closeAdminLoginModal();
-          openAdminPanelModal();
-          showToast('Sessão administrativa desbloqueada.', 'success');
+        if (typed === getAdmPassword()) {
+          state.admUnlocked = true;
+          closeAdmLoginModal();
+          openAdmPanel();
+          showToast('Modo ADM desbloqueado com sucesso.', 'success');
         } else {
           if (errEl) errEl.classList.remove('hidden');
-          if (pwInput) pwInput.select();
+          if (passInput) {
+            passInput.focus();
+            passInput.select();
+          }
         }
       }
 
-      function lockAdminSession() {
-        state.adminAuthenticated = false;
-        closeAdminPanelModal();
+      function lockAdmSession() {
+        state.admUnlocked = false;
+        closeAdmPanel();
         showToast('Sessão administrativa bloqueada.', 'info');
       }
 
-      function openAdminPanelModal() {
-        var panelModal = document.getElementById('admin-panel-modal');
-        var selectEl = document.getElementById('admin-pack-select');
-        var newPwInput = document.getElementById('admin-new-password-input');
-
-        if (newPwInput) newPwInput.value = '';
-
-        if (selectEl) {
-          var targetId = state.selectedPackId || 'pack-romanticas-internacionais-vol-01';
-          selectEl.innerHTML = state.packs.map(function (p) {
-            return '<option value="' + escapeHtmlAttr(p.id) + '"' + (p.id === targetId ? ' selected' : '') + '>' +
-              escapeHtml(p.title) + ' (' + p.tracks.length + ' faixas)' +
-            '</option>';
-          }).join('');
+      function openAdmPanel() {
+        if (!state.admUnlocked) {
+          triggerAdmAccess();
+          return;
         }
 
-        populateAdminPackEditor(state.selectedPackId || 'pack-romanticas-internacionais-vol-01');
+        var panelModal = document.getElementById('adm-panel-modal');
+        var packSelect = document.getElementById('adm-pack-select');
+        var jsonBox = document.getElementById('adm-json-export-box');
+
+        if (jsonBox) jsonBox.classList.add('hidden');
+
+        if (packSelect) {
+          packSelect.innerHTML = state.packs.map(function (p) {
+            return '<option value="' + escapeHtmlAttr(p.id) + '">' + escapeHtml(p.title) + '</option>';
+          }).join('');
+          packSelect.value = state.admEditingPackId || 'pack-romanticas-internacionais-vol-01';
+        }
+
+        populateAdmPanelForPack(state.admEditingPackId || 'pack-romanticas-internacionais-vol-01');
         if (panelModal) panelModal.classList.remove('hidden');
       }
 
-      function closeAdminPanelModal() {
-        var panelModal = document.getElementById('admin-panel-modal');
+      function closeAdmPanel() {
+        var panelModal = document.getElementById('adm-panel-modal');
         if (panelModal) panelModal.classList.add('hidden');
       }
 
-      function populateAdminPackEditor(packId) {
+      function populateAdmPanelForPack(packId) {
+        state.admEditingPackId = packId;
         var pack = getPackById(packId);
-        var driveInput = document.getElementById('admin-drive-input');
-        var optPlaylistInput = document.getElementById('admin-optional-playlist-input');
-        var tracksListEl = document.getElementById('admin-tracks-editor-list');
+        var driveInput = document.getElementById('adm-drive-input');
+        var playlistInput = document.getElementById('adm-playlist-input');
+        var tracksListEl = document.getElementById('adm-tracks-list');
 
-        if (driveInput) {
-          driveInput.value = pack.driveInput || '';
-        }
-        if (optPlaylistInput) {
-          optPlaylistInput.value = pack.optionalPlaylistUrl || '';
-        }
-
-        updateAdminDrivePreview();
+        if (driveInput) driveInput.value = pack.driveInput || '';
+        if (playlistInput) playlistInput.value = pack.playlistUrl || '';
+        updateAdmDrivePreview();
 
         if (tracksListEl) {
           tracksListEl.innerHTML = pack.tracks.map(function (tr) {
+            var watchVal = tr.youtubeId ? buildYoutubeWatchUrl(tr.youtubeId) : '';
             return (
               '<div class="rounded-xl bg-navy-950/85 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
-                '<div class="text-xs font-bold text-slate-200 sm:w-2/5 truncate">' +
+                '<div class="text-xs font-bold text-slate-200 sm:w-2/5 truncate" title="' + escapeHtmlAttr(tr.title) + '">' +
                   String(tr.num).padStart(2, '0') + ' — ' + escapeHtml(tr.title) +
                 '</div>' +
-                '<input type="url" data-admin-track-yt="' + escapeHtmlAttr(tr.id) + '" value="' + escapeHtmlAttr(tr.youtubeUrl || '') + '" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/..." class="flex-1 px-3 py-1.5 rounded-lg text-xs bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400" />' +
+                '<div class="sm:w-3/5 flex items-center gap-2">' +
+                  '<input type="text" data-adm-track-yt="' + escapeHtmlAttr(tr.id) + '" value="' + escapeHtmlAttr(watchVal) + '" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/..." class="w-full px-3 py-1.5 rounded-lg text-xs bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400" />' +
+                '</div>' +
               '</div>'
             );
           }).join('');
         }
 
-        updateAdminTracksCounter();
-        refreshAdminJsonExport();
+        updateAdmValidCountBadge();
       }
 
-      function updateAdminDrivePreview() {
-        var driveInput = document.getElementById('admin-drive-input');
-        var previewEl = document.getElementById('admin-drive-converted-preview');
+      function updateAdmDrivePreview() {
+        var driveInput = document.getElementById('adm-drive-input');
+        var previewEl = document.getElementById('adm-drive-converted-preview');
         if (!driveInput || !previewEl) return;
-
         var converted = buildDirectDriveDownloadUrl(driveInput.value);
         previewEl.textContent = converted
           ? 'Download direto gerado: ' + converted
-          : 'Download direto gerado: nenhum link/ID informado';
+          : 'Download direto gerado: nenhum ID/link informado';
       }
 
-      function updateAdminTracksCounter() {
-        var counterEl = document.getElementById('admin-tracks-counter');
-        if (!counterEl) return;
-        var inputs = document.querySelectorAll('[data-admin-track-yt]');
-        var filled = 0;
+      function updateAdmValidCountBadge() {
+        var badge = document.getElementById('adm-valid-count-badge');
+        if (!badge) return;
+        var inputs = document.querySelectorAll('[data-adm-track-yt]');
+        var total = inputs.length;
+        var validCount = 0;
         inputs.forEach(function (inp) {
-          if (isValidYoutubeUrl(inp.value)) filled++;
+          if (extractCleanYoutubeVideoId(inp.value)) validCount++;
         });
-        counterEl.textContent = filled + ' de ' + inputs.length + ' faixas com link YouTube válido';
+        badge.textContent = validCount + ' de ' + total + ' faixas com link YouTube válido';
       }
 
-      function saveAdminChanges() {
-        var selectEl = document.getElementById('admin-pack-select');
-        var packId = selectEl ? selectEl.value : (state.selectedPackId || 'pack-romanticas-internacionais-vol-01');
-        var pack = getPackById(packId);
-
-        var driveInput = document.getElementById('admin-drive-input');
-        var optPlaylistInput = document.getElementById('admin-optional-playlist-input');
+      function saveAdmPanelChanges() {
+        var pack = getPackById(state.admEditingPackId);
+        var driveInput = document.getElementById('adm-drive-input');
+        var playlistInput = document.getElementById('adm-playlist-input');
 
         if (driveInput) {
           pack.driveInput = driveInput.value.trim();
         }
-        if (optPlaylistInput) {
-          pack.optionalPlaylistUrl = optPlaylistInput.value.trim();
+        if (playlistInput) {
+          pack.playlistUrl = playlistInput.value.trim();
         }
 
         pack.tracks.forEach(function (tr) {
-          var ytInput = document.querySelector('[data-admin-track-yt="' + tr.id + '"]');
-          if (ytInput) {
-            tr.youtubeUrl = ytInput.value.trim();
+          var inp = document.querySelector('[data-adm-track-yt="' + tr.id + '"]');
+          if (inp) {
+            tr.youtubeId = extractCleanYoutubeVideoId(inp.value);
           }
         });
 
-        persistDataToStorage();
-        refreshAdminJsonExport();
+        savePacksToStorage();
+        closeAdmPanel();
+        showToast('Links salvos e tela atualizada imediatamente!', 'success');
 
-        // Atualiza imediatamente a vitrine e o catálogo/detalhe na tela
         if (state.currentView === 'vitrine') {
           renderVitrine();
         } else {
           renderWorkspace();
         }
-
-        closeAdminPanelModal();
-        showToast('Alterações salvas e aplicadas na tela imediatamente.', 'success');
       }
 
-      function updateAdminPassword() {
-        var newPwInput = document.getElementById('admin-new-password-input');
-        var nextPw = newPwInput ? newPwInput.value.trim() : '';
-
-        if (nextPw.length < 4) {
-          showToast('Informe uma nova senha com pelo menos 4 caracteres.', 'warn');
+      function handleUpdateAdmPassword() {
+        var newPassInput = document.getElementById('adm-new-password-input');
+        var newVal = newPassInput ? newPassInput.value.trim() : '';
+        if (newVal.length < 4) {
+          showToast('A nova senha precisa ter pelo menos 4 caracteres.', 'warn');
           return;
         }
-
-        state.adminPassword = nextPw;
-        persistDataToStorage();
-        if (newPwInput) newPwInput.value = '';
-        showToast('Senha administrativa atualizada com sucesso.', 'success');
+        if (setAdmPassword(newVal)) {
+          if (newPassInput) newPassInput.value = '';
+          showToast('Senha administrativa atualizada com sucesso.', 'success');
+        } else {
+          showToast('Não foi possível salvar a nova senha neste navegador.', 'warn');
+        }
       }
 
-      function resetAdminDefaults() {
+      function exportAndCopyAdmJson() {
+        // Sincroniza primeiro o que está digitado nos campos atuais antes de exportar
+        var pack = getPackById(state.admEditingPackId);
+        var driveInput = document.getElementById('adm-drive-input');
+        var playlistInput = document.getElementById('adm-playlist-input');
+        if (driveInput) pack.driveInput = driveInput.value.trim();
+        if (playlistInput) pack.playlistUrl = playlistInput.value.trim();
+        pack.tracks.forEach(function (tr) {
+          var inp = document.querySelector('[data-adm-track-yt="' + tr.id + '"]');
+          if (inp) tr.youtubeId = extractCleanYoutubeVideoId(inp.value);
+        });
+        savePacksToStorage();
+
+        var exportPayload = {
+          exportedAt: new Date().toISOString(),
+          packs: state.packs.map(function (p) {
+            return {
+              id: p.id,
+              title: p.title,
+              driveInput: p.driveInput,
+              playlistUrl: p.playlistUrl,
+              tracks: p.tracks.map(function (t) {
+                return {
+                  num: t.num,
+                  id: t.id,
+                  title: t.title,
+                  youtubeId: t.youtubeId,
+                  youtubeUrl: buildYoutubeWatchUrl(t.youtubeId)
+                };
+              })
+            };
+          })
+        };
+
+        var jsonText = JSON.stringify(exportPayload, null, 2);
+        var boxEl = document.getElementById('adm-json-export-box');
+        var textAreaEl = document.getElementById('adm-json-textarea');
+
+        if (boxEl && textAreaEl) {
+          boxEl.classList.remove('hidden');
+          textAreaEl.value = jsonText;
+          textAreaEl.focus();
+          textAreaEl.select();
+          try {
+            document.execCommand('copy');
+            showToast('JSON exportado e copiado para a área de transferência!', 'success');
+          } catch (e) {
+            showToast('JSON gerado abaixo. Selecione e copie o texto.', 'info');
+          }
+        }
+      }
+
+      function resetAdmToDefaults() {
         try {
           window.localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {}
-        state.adminPassword = DEFAULT_PASSWORD_HASH;
+        } catch (e) {}
         state.packs = buildInitialPacks();
-        populateAdminPackEditor(state.selectedPackId || 'pack-romanticas-internacionais-vol-01');
-
+        populateAdmPanelForPack(state.admEditingPackId);
         if (state.currentView === 'vitrine') {
           renderVitrine();
         } else {
@@ -1794,88 +2049,10 @@
         showToast('Configurações restauradas para o padrão inicial.', 'info');
       }
 
-      function buildExportJsonString() {
-        var exportObj = {
-          exportedAt: new Date().toISOString(),
-          packs: state.packs.map(function (p) {
-            return {
-              id: p.id,
-              title: p.title,
-              driveInput: p.driveInput,
-              directDownloadUrl: buildDirectDriveDownloadUrl(p.driveInput),
-              optionalPlaylistUrl: p.optionalPlaylistUrl,
-              tracks: p.tracks.map(function (t) {
-                return {
-                  id: t.id,
-                  num: t.num,
-                  title: t.title,
-                  youtubeUrl: t.youtubeUrl
-                };
-              })
-            };
-          })
-        };
-        return JSON.stringify(exportObj, null, 2);
-      }
-
-      function refreshAdminJsonExport() {
-        var area = document.getElementById('admin-json-export-area');
-        if (area) {
-          area.value = buildExportJsonString();
-        }
-      }
-
-      function copyAdminJson() {
-        var jsonText = buildExportJsonString();
-        var area = document.getElementById('admin-json-export-area');
-        if (area) area.value = jsonText;
-
-        try {
-          if (area) {
-            area.focus();
-            area.select();
-            document.execCommand('copy');
-          }
-          showToast('JSON copiado para a área de transferência.', 'success');
-        } catch (err) {
-          showToast('Selecione e copie o JSON manualmente na caixa de texto.', 'warn');
-        }
-      }
-
-      function downloadAdminJson() {
-        try {
-          var jsonText = buildExportJsonString();
-          var blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'rgp-music-studio-links.json';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () {
-            URL.revokeObjectURL(url);
-          }, 1000);
-          showToast('Arquivo rgp-music-studio-links.json baixado.', 'success');
-        } catch (err) {
-          showToast('Não foi possível baixar o arquivo JSON.', 'warn');
-        }
-      }
-
       /* ===================================================================
-         EVENTOS GLOBAIS & UTILITÁRIOS
+         DELEGAÇÃO DE EVENTOS & UTILITÁRIOS
          =================================================================== */
-      function bindGlobalEvents() {
-        // Clique duplo discreto na marca RGP MUSIC STUDIO para abrir o login ADM
-        document.addEventListener('dblclick', function (event) {
-          var trigger = event.target.closest ? event.target.closest('[data-admin-trigger="brand"]') : null;
-          if (trigger) {
-            event.preventDefault();
-            openAdminGate();
-          }
-        });
-
-        // Delegação de cliques em ações da interface
+      function bindEvents() {
         document.addEventListener('click', function (event) {
           var actionEl = event.target.closest ? event.target.closest('[data-action]') : null;
           if (!actionEl) return;
@@ -1883,6 +2060,7 @@
           var action = actionEl.getAttribute('data-action');
           var packId = actionEl.getAttribute('data-pack-id');
           var styleId = actionEl.getAttribute('data-style-id');
+          var trackId = actionEl.getAttribute('data-track-id');
           var statusVal = actionEl.getAttribute('data-status');
 
           if (action !== 'open-pack-detail') {
@@ -1892,13 +2070,13 @@
           if (action === 'go-vitrine') {
             showVitrineView();
           } else if (action === 'open-studio-packs') {
-            enterWorkspace({ mode: 'studio', styleId: null });
+            openStudioPacksView();
           } else if (action === 'open-catalog-styles') {
-            enterWorkspace({ mode: 'styles', styleId: null });
+            openStylesCatalogView(null);
           } else if (action === 'open-pack-detail') {
             openPackDetailView(packId || 'pack-romanticas-internacionais-vol-01');
           } else if (action === 'back-from-detail') {
-            enterWorkspace({ mode: 'studio', styleId: null });
+            backFromPackDetail();
           } else if (action === 'download-pack') {
             triggerPackDirectDownload(packId || 'pack-romanticas-internacionais-vol-01');
           } else if (action === 'toggle-style-audio') {
@@ -1915,47 +2093,57 @@
             state.statusFilter = 'all';
             state.selectedStyleId = null;
             state.searchQuery = '';
-            var searchInp = document.getElementById('workspace-search-input');
-            if (searchInp) searchInp.value = '';
+            var searchInput = document.getElementById('workspace-search-input');
+            if (searchInput) searchInput.value = '';
             renderWorkspace();
           } else if (action === 'toggle-sidebar') {
             toggleMobileSidebar();
           } else if (action === 'close-sidebar') {
             closeMobileSidebar();
-          } else if (action === 'close-admin-login') {
-            closeAdminLoginModal();
-          } else if (action === 'close-admin-panel') {
-            closeAdminPanelModal();
-          } else if (action === 'lock-admin-session') {
-            lockAdminSession();
-          } else if (action === 'save-admin-changes') {
-            saveAdminChanges();
-          } else if (action === 'update-admin-password') {
-            updateAdminPassword();
-          } else if (action === 'reset-admin-defaults') {
-            resetAdminDefaults();
-          } else if (action === 'copy-admin-json') {
-            copyAdminJson();
-          } else if (action === 'download-admin-json') {
-            downloadAdminJson();
+          } else if (action === 'open-yt-preview') {
+            openYoutubePreviewModal(packId || 'pack-romanticas-internacionais-vol-01', trackId);
+          } else if (action === 'close-yt-preview-modal') {
+            closeYoutubePreviewModal();
+          } else if (action === 'close-adm-login') {
+            closeAdmLoginModal();
+          } else if (action === 'lock-adm-session') {
+            lockAdmSession();
+          } else if (action === 'close-adm-panel') {
+            closeAdmPanel();
+          } else if (action === 'save-adm-panel') {
+            saveAdmPanelChanges();
+          } else if (action === 'update-adm-password') {
+            handleUpdateAdmPassword();
+          } else if (action === 'copy-adm-json') {
+            exportAndCopyAdmJson();
+          } else if (action === 'reset-adm-defaults') {
+            resetAdmToDefaults();
           }
         });
 
-        // Atalho de teclado Ctrl+Alt+A e Escape / Enter em cards
-        document.addEventListener('keydown', function (event) {
-          if ((event.ctrlKey || event.metaKey) && event.altKey && (event.key === 'a' || event.key === 'A')) {
+        // Gatilho oculto 1: Duplo clique sobre "RGP MUSIC STUDIO" no topo ou rodapé
+        document.addEventListener('dblclick', function (event) {
+          var trigger = event.target.closest ? event.target.closest('[data-adm-trigger="true"]') : null;
+          if (trigger) {
             event.preventDefault();
-            openAdminGate();
+            triggerAdmAccess();
+          }
+        });
+
+        // Gatilho oculto 2: Atalho de teclado Ctrl + Alt + A e tecla Escape para fechar modais
+        document.addEventListener('keydown', function (event) {
+          if (event.ctrlKey && event.altKey && (event.key === 'a' || event.key === 'A')) {
+            event.preventDefault();
+            triggerAdmAccess();
             return;
           }
-
           if (event.key === 'Escape') {
-            closeAdminLoginModal();
-            closeAdminPanelModal();
+            closeYoutubePreviewModal();
+            closeAdmLoginModal();
+            closeAdmPanel();
             closeMobileSidebar();
             return;
           }
-
           if (event.key === 'Enter' || event.key === ' ') {
             var roleBtn = event.target.closest ? event.target.closest('[role="button"][data-action]') : null;
             if (roleBtn) {
@@ -1965,31 +2153,31 @@
           }
         });
 
-        var loginForm = document.getElementById('admin-login-form');
+        var loginForm = document.getElementById('adm-login-form');
         if (loginForm) {
-          loginForm.addEventListener('submit', handleAdminLoginSubmit);
+          loginForm.addEventListener('submit', handleAdmLoginSubmit);
         }
 
-        var packSelect = document.getElementById('admin-pack-select');
-        if (packSelect) {
-          packSelect.addEventListener('change', function (e) {
-            populateAdminPackEditor(e.target.value);
+        var admPackSelect = document.getElementById('adm-pack-select');
+        if (admPackSelect) {
+          admPackSelect.addEventListener('change', function (e) {
+            populateAdmPanelForPack(e.target.value);
           });
         }
 
-        var driveInput = document.getElementById('admin-drive-input');
-        if (driveInput) {
-          driveInput.addEventListener('input', updateAdminDrivePreview);
+        var admDriveInput = document.getElementById('adm-drive-input');
+        if (admDriveInput) {
+          admDriveInput.addEventListener('input', updateAdmDrivePreview);
         }
 
-        var tracksEditorList = document.getElementById('admin-tracks-editor-list');
-        if (tracksEditorList) {
-          tracksEditorList.addEventListener('input', updateAdminTracksCounter);
+        var admTracksList = document.getElementById('adm-tracks-list');
+        if (admTracksList) {
+          admTracksList.addEventListener('input', updateAdmValidCountBadge);
         }
 
-        var searchInp = document.getElementById('workspace-search-input');
-        if (searchInp) {
-          searchInp.addEventListener('input', function (e) {
+        var searchInput = document.getElementById('workspace-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', function (e) {
             state.searchQuery = e.target.value || '';
             if (state.workspaceMode === 'detail') {
               state.workspaceMode = 'studio';
@@ -2002,13 +2190,7 @@
         if (audioEl) {
           audioEl.addEventListener('ended', function () {
             state.playingStyleId = null;
-            updateAudioStatusLabels('Nenhuma amostra em reprodução');
-          });
-          audioEl.addEventListener('pause', function () {
-            if (audioEl.currentTime === 0 || audioEl.ended) {
-              state.playingStyleId = null;
-              updateAudioStatusLabels('Nenhuma amostra em reprodução');
-            }
+            updateAudioIndicators('Amostra MP3: nenhuma tocando');
           });
         }
       }
@@ -2047,16 +2229,16 @@
         return escapeHtml(str).replace(/'/g, '&#39;');
       }
 
-      function initApp() {
-        bindGlobalEvents();
+      function init() {
+        bindEvents();
         renderVitrine();
         renderWorkspace();
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
+        document.addEventListener('DOMContentLoaded', init);
       } else {
-        initApp();
+        init();
       }
     })();
   </script>
