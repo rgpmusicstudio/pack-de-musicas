@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RGP Music Studio — Pack de Músicas</title>
-  <!-- Fonte Inter para leitura clara e moderna -->
+  <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -21,16 +21,20 @@
             navy: {
               950: '#040b1c',
               900: '#07132e',
-              850: '#0a1b40',
-              800: '#0e2454'
+              850: '#0b1e47',
+              800: '#10295e'
             }
+          },
+          boxShadow: {
+            'card-glow': '0 14px 34px -12px rgba(2, 6, 23, 0.85)',
+            'cyan-soft': '0 0 0 1px rgba(34, 211, 238, 0.22), 0 12px 28px -10px rgba(34, 211, 238, 0.16)'
           }
         }
       }
     };
   </script>
   <style>
-    /* Estilos base e barra de rolagem discreta para tema azul-marinho escuro */
+    /* Base estética azul-marinho escuro e tipografia Inter */
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #040b1c;
@@ -38,6 +42,7 @@
       overflow-x: hidden;
     }
 
+    /* Barra de rolagem refinada */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -46,51 +51,51 @@
       background: #07132e;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e3a6e;
+      background: #1d3a70;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #2b5299;
+      background: #2c55a3;
     }
 
-    /* Animação suave para notificação discreta */
+    /* Animação discreta para notificações toast */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(10px) scale(0.98);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
     .toast-anim {
-      animation: fadeSlideUp 0.22s ease-out forwards;
+      animation: fadeSlideUp 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-navy-950 text-slate-100 selection:bg-cyan-400/25 selection:text-cyan-200">
+<body class="min-h-screen flex flex-col bg-navy-950 text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
 
   <!-- =====================================================================
-       NÍVEL 1: TELA INICIAL / ENTRADA PRINCIPAL ("Pack de Músicas")
+       TELA INICIAL: IDENTIDADE RGP MUSIC STUDIO & ACESSO DIRETO
        ===================================================================== -->
-  <section id="screen-home" class="flex-1 flex flex-col justify-between bg-gradient-to-b from-navy-900 via-navy-950 to-navy-950">
-    <!-- Topo da entrada principal -->
-    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/70">
+  <section id="screen-home" class="flex-1 flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-navy-850/75 via-navy-950 to-navy-950">
+    <!-- Cabeçalho superior da entrada -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 shadow-cyan-soft">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">RGP MUSIC STUDIO</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+            <span class="font-black tracking-tight text-white text-base sm:text-lg">RGP MUSIC STUDIO</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">
               Pack de Músicas
             </span>
           </div>
-          <p class="text-xs text-slate-400">Seleções exclusivas organizadas por estilo e volume</p>
+          <p class="text-xs text-slate-400">Curadoria musical, prévias rápidas e download direto</p>
         </div>
       </div>
 
@@ -98,7 +103,7 @@
         <button
           type="button"
           onclick="openLinksModal()"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-850 hover:bg-navy-800 text-slate-200 border border-slate-700/80 transition flex items-center gap-2 cursor-pointer"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 hover:bg-navy-850 text-slate-200 border border-slate-700/80 transition flex items-center gap-2 cursor-pointer"
         >
           <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -108,10 +113,10 @@
 
         <button
           type="button"
-          onclick="openPanel('pack-musicas')"
-          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition shadow-sm cursor-pointer"
+          onclick="openPanel('pack-musicas', 'estudio')"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition shadow-sm cursor-pointer"
         >
-          Abrir Painel
+          Abrir Packs do Estúdio
         </button>
       </div>
     </header>
@@ -119,162 +124,134 @@
     <!-- Conteúdo central da tela inicial -->
     <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 flex flex-col justify-center">
       <div class="max-w-2xl mb-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2">
-          Ambiente de teste para amigos
-        </p>
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-400/10 border border-emerald-400/25 px-3 py-1 rounded-full mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Catálogo Ativo • RGP Music Studio</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.1]">
           Pack de <span class="text-cyan-400">Músicas</span>
         </h1>
-        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Navegue pelos estilos musicais, ouça prévias curtas e organize links de download em nuvem sem pagar servidor. Os módulos de Videoclipes e Karaokê ficam reservados para implantação futura.
+        <p class="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Acesse os packs produzidos pelo estúdio com capa, resumo, faixas e download direto, ou filtre por estilo musical e ouça prévias configuráveis direto no navegador.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onclick="openPanel('pack-musicas')"
-            class="px-5 py-3 rounded-xl font-bold text-sm bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition inline-flex items-center gap-2 cursor-pointer"
+            onclick="openPanel('pack-musicas', 'estudio')"
+            class="px-5 py-3 rounded-xl font-extrabold text-sm bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition inline-flex items-center gap-2 cursor-pointer shadow-cyan-soft"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>
-            <span>Acessar Pack de Músicas</span>
+            <span>Explorar Packs do Estúdio</span>
           </button>
 
           <button
             type="button"
-            onclick="openPanel('discografias')"
-            class="px-5 py-3 rounded-xl font-semibold text-sm bg-navy-850 hover:bg-navy-800 text-slate-100 border border-slate-700/80 transition inline-flex items-center gap-2 cursor-pointer"
+            onclick="openPanel('pack-musicas', 'musicas')"
+            class="px-5 py-3 rounded-xl font-bold text-sm bg-navy-900 hover:bg-navy-850 text-slate-100 border border-slate-700/80 transition inline-flex items-center gap-2 cursor-pointer"
           >
-            <span>Ver Discografias</span>
+            <span>Navegar por Estilos</span>
           </button>
         </div>
       </div>
 
-      <!-- Grade limpa de módulos: Principal ativo + Futuros marcados -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Card 1: Pack de Músicas (Principal) -->
-        <article class="rounded-2xl bg-navy-900/90 border border-cyan-400/40 p-5 flex flex-col justify-between shadow-lg shadow-cyan-950/30">
+      <!-- Grade limpa de 3 pilares principais -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="rounded-2xl bg-navy-900/90 border border-cyan-400/40 p-5 flex flex-col justify-between shadow-card-glow">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+              <div class="w-11 h-11 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-                Ativo
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                Destaque
               </span>
             </div>
-            <h2 class="text-lg font-extrabold text-white">Pack de Músicas</h2>
+            <h2 class="text-lg font-extrabold text-white">Packs do Estúdio</h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Playlists por estilo, prévias em áudio e pacotes prontos para baixar.
+              Packs montados pelo RGP Music Studio — incluindo Românticas Inesquecíveis Vol. 01 — com capa, resumo e download direto.
             </p>
           </div>
           <button
             type="button"
-            onclick="openPanel('pack-musicas')"
+            onclick="openPanel('pack-musicas', 'estudio')"
             class="mt-5 w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
           >
-            Entrar no Pack
+            Ver Packs do Estúdio
           </button>
         </article>
 
-        <!-- Card 2: Discografias Completas -->
-        <article class="rounded-2xl bg-navy-900/75 border border-slate-800 hover:border-amber-400/40 p-5 flex flex-col justify-between transition">
+        <article class="rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-cyan-400/40 p-5 flex flex-col justify-between transition shadow-card-glow">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+              <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+                Estilos
+              </span>
+            </div>
+            <h2 class="text-lg font-extrabold text-white">Estilos & Categorias</h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Filtre por gênero musical, pesquise faixas na hora e ouça prévias com barra de progresso em tempo real.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openPanel('pack-musicas', 'musicas')"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-navy-850 hover:bg-navy-800 text-cyan-200 border border-cyan-400/30 transition cursor-pointer"
+          >
+            Abrir Estilos & Packs
+          </button>
+        </article>
+
+        <article class="rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-amber-400/40 p-5 flex flex-col justify-between transition shadow-card-glow">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
                 Catálogo
               </span>
             </div>
-            <h2 class="text-lg font-extrabold text-white">Discografias</h2>
+            <h2 class="text-lg font-extrabold text-white">Discografias & Bônus</h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Coletâneas temáticas e especiais separados por estilo musical.
+              Acesse coletâneas especiais, bônus selecionados e links configurados localmente para download rápido.
             </p>
           </div>
           <button
             type="button"
-            onclick="openPanel('discografias')"
+            onclick="openPanel('discografias', 'musicas')"
             class="mt-5 w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-navy-850 hover:bg-navy-800 text-amber-200 border border-amber-400/30 transition cursor-pointer"
           >
-            Abrir Catálogo
-          </button>
-        </article>
-
-        <!-- Card 3: Videoclipes (Em breve / Implantação futura) -->
-        <article class="rounded-2xl bg-navy-900/45 border border-slate-800/90 p-5 flex flex-col justify-between opacity-90">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-slate-400">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                Em breve / Implantação futura
-              </span>
-            </div>
-            <h2 class="text-lg font-bold text-slate-200">Videoclipes</h2>
-            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Módulo reservado para entrar após a validação do Pack de Músicas.
-            </p>
-          </div>
-          <button
-            type="button"
-            onclick="notifyFutureModule('Videoclipes')"
-            class="mt-5 w-full py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
-          >
-            Em breve / Implantação futura
-          </button>
-        </article>
-
-        <!-- Card 4: Karaokê (Em breve / Implantação futura) -->
-        <article class="rounded-2xl bg-navy-900/45 border border-slate-800/90 p-5 flex flex-col justify-between opacity-90">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-slate-400">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-                </svg>
-              </div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                Em breve / Implantação futura
-              </span>
-            </div>
-            <h2 class="text-lg font-bold text-slate-200">Karaokê</h2>
-            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Módulo reservado para uma próxima etapa do projeto.
-            </p>
-          </div>
-          <button
-            type="button"
-            onclick="notifyFutureModule('Karaokê')"
-            class="mt-5 w-full py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
-          >
-            Em breve / Implantação futura
+            Abrir Discografias
           </button>
         </article>
       </div>
     </main>
 
-    <!-- Rodapé discreto de teste local -->
-    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>Aviso: Protótipo de teste local no navegador — sem cobrança ou hospedagem paga nesta fase.</span>
-      <span>Os links salvos ficam apenas no seu navegador (<code class="text-slate-300">localStorage</code>).</span>
+    <!-- Rodapé da tela inicial -->
+    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>RGP Music Studio — Protótipo web em arquivo único para apresentação e testes.</span>
+      <span>Links salvos localmente no navegador (<code class="text-slate-300">localStorage</code>).</span>
     </footer>
   </section>
 
   <!-- =====================================================================
-       NÍVEIS 2, 3 E 4: PAINEL PRINCIPAL, CATEGORIAS E DETALHE DO PACK
+       PAINEL PRINCIPAL: PACKS DO ESTÚDIO, ESTILOS & PACKS, BÔNUS E AJUDA
        ===================================================================== -->
   <section id="screen-panel" class="hidden flex-1 flex flex-col min-h-screen bg-navy-950">
-    <!-- Cabeçalho superior limpo -->
+    <!-- Cabeçalho superior fixo -->
     <header class="sticky top-0 z-30 bg-navy-900/95 backdrop-blur border-b border-slate-800">
       <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Esquerda: menu mobile + marca -->
@@ -282,7 +259,7 @@
           <button
             type="button"
             onclick="toggleMobileSidebar()"
-            aria-label="Abrir menu de categorias"
+            aria-label="Abrir menu lateral"
             class="lg:hidden p-2 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-200 border border-slate-700/80 transition cursor-pointer"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -295,29 +272,37 @@
             onclick="goHome()"
             class="flex items-center gap-2.5 text-left group cursor-pointer"
           >
-            <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 group-hover:bg-cyan-500/25 transition">
+            <div class="w-9 h-9 rounded-xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 group-hover:bg-cyan-400/25 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
               </svg>
             </div>
             <div class="truncate">
               <span id="header-module-title" class="font-extrabold text-sm sm:text-base text-white tracking-tight block truncate">
-                Pack de Músicas
+                RGP Music Studio
               </span>
-              <span class="text-[11px] text-cyan-300/90 hidden sm:block">Prototipo de Teste Local</span>
+              <span class="text-[11px] text-cyan-300/90 hidden sm:block">Pack de Músicas</span>
             </div>
           </button>
         </div>
 
-        <!-- Centro: Abas principais -->
-        <nav class="hidden md:flex items-center gap-1 bg-navy-950/80 p-1 rounded-xl border border-slate-800">
+        <!-- Centro: 4 abas principais -->
+        <nav class="hidden md:flex items-center gap-1 bg-navy-950/90 p-1 rounded-xl border border-slate-800">
+          <button
+            type="button"
+            id="tab-estudio"
+            onclick="switchTab('estudio')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
+          >
+            Packs do Estúdio
+          </button>
           <button
             type="button"
             id="tab-musicas"
             onclick="switchTab('musicas')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
           >
-            Pack de Músicas
+            Estilos & Packs
           </button>
           <button
             type="button"
@@ -337,7 +322,7 @@
           </button>
         </nav>
 
-        <!-- Direita: Pesquisa + Configurar Links + Início -->
+        <!-- Direita: Busca instantânea + Links + Início -->
         <div class="flex items-center gap-2">
           <div class="relative w-36 sm:w-56 md:w-64">
             <input
@@ -374,41 +359,55 @@
         </div>
       </div>
 
-      <!-- Barra de abas em telas menores -->
-      <div class="flex md:hidden items-center justify-around px-2 py-1.5 bg-navy-950 border-t border-slate-800/80 text-xs font-bold">
-        <button type="button" id="m-tab-musicas" onclick="switchTab('musicas')" class="px-3 py-1 rounded-lg transition cursor-pointer">
-          Pack de Músicas
+      <!-- Barra de abas mobile -->
+      <div class="flex md:hidden items-center justify-around px-2 py-1.5 bg-navy-950 border-t border-slate-800/80 text-xs font-bold overflow-x-auto gap-1">
+        <button type="button" id="m-tab-estudio" onclick="switchTab('estudio')" class="px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap">
+          Packs do Estúdio
         </button>
-        <button type="button" id="m-tab-bonus" onclick="switchTab('bonus')" class="px-3 py-1 rounded-lg transition cursor-pointer">
+        <button type="button" id="m-tab-musicas" onclick="switchTab('musicas')" class="px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap">
+          Estilos & Packs
+        </button>
+        <button type="button" id="m-tab-bonus" onclick="switchTab('bonus')" class="px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap">
           Seus Bônus
         </button>
-        <button type="button" id="m-tab-ajuda" onclick="switchTab('ajuda')" class="px-3 py-1 rounded-lg transition cursor-pointer">
+        <button type="button" id="m-tab-ajuda" onclick="switchTab('ajuda')" class="px-2.5 py-1 rounded-lg transition cursor-pointer whitespace-nowrap">
           Ajuda
         </button>
       </div>
     </header>
 
-    <!-- Estrutura de layout: Barra Lateral Esquerda + Conteúdo Principal -->
+    <!-- Layout principal: Sidebar Esquerda + Conteúdo -->
     <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
-      <!-- Backdrop mobile para menu lateral -->
       <div
         id="sidebar-backdrop"
         onclick="closeMobileSidebar()"
-        class="fixed inset-0 z-30 bg-black/60 hidden lg:hidden"
+        class="fixed inset-0 z-30 bg-black/65 hidden lg:hidden"
       ></div>
 
-      <!-- Barra lateral: Troca de painéis + Categorias de estilos musicais -->
+      <!-- Barra lateral -->
       <aside
         id="panel-sidebar"
         class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy-900 border-r border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between pt-20 lg:pt-5 pb-5 overflow-y-auto"
       >
         <div class="px-3 space-y-6">
-          <!-- Troca rápida de painéis -->
           <div>
             <p class="px-2.5 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Painéis
+              Navegação do Catálogo
             </p>
             <div class="space-y-1">
+              <button
+                type="button"
+                id="sidebar-mod-estudio"
+                onclick="switchTab('estudio')"
+                class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer"
+              >
+                <span class="flex items-center gap-2">
+                  <span>🎚️</span>
+                  <span>Packs do Estúdio</span>
+                </span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200">RGP</span>
+              </button>
+
               <button
                 type="button"
                 id="sidebar-mod-pack-musicas"
@@ -419,7 +418,7 @@
                   <span>🎵</span>
                   <span>Pack de Músicas</span>
                 </span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Ativo</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-400/15 text-emerald-300">Ativo</span>
               </button>
 
               <button
@@ -433,34 +432,9 @@
                   <span>Discografias</span>
                 </span>
               </button>
-
-              <button
-                type="button"
-                onclick="notifyFutureModule('Videoclipes')"
-                class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-navy-850/70 transition cursor-pointer"
-              >
-                <span class="flex items-center gap-2">
-                  <span>🎬</span>
-                  <span>Videoclipes</span>
-                </span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Futuro</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="notifyFutureModule('Karaokê')"
-                class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:bg-navy-850/70 transition cursor-pointer"
-              >
-                <span class="flex items-center gap-2">
-                  <span>🎤</span>
-                  <span>Karaokê</span>
-                </span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Futuro</span>
-              </button>
             </div>
           </div>
 
-          <!-- Menu lateral de categorias de estilos musicais -->
           <div>
             <p class="px-2.5 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Estilos Musicais
@@ -471,10 +445,9 @@
           </div>
         </div>
 
-        <!-- Rodapé da barra lateral -->
-        <div class="px-4 pt-4 mt-6 border-t border-slate-800/80 text-[11px] text-slate-400 space-y-2">
+        <div class="px-4 pt-4 mt-6 border-t border-slate-800/80 text-[11px] text-slate-400 space-y-2.5">
           <p class="leading-relaxed">
-            Protótipo local para teste com amigos. Configure seus links de pasta ou arquivo no botão de links.
+            Gerencie URLs de pasta ou download direto de cada pack no armazenamento local do navegador.
           </p>
           <button
             type="button"
@@ -486,38 +459,104 @@
         </div>
       </aside>
 
-      <!-- Área principal dinâmica (Nível 3: Categorias/Packs e Nível 4: Detalhe do Pack) -->
+      <!-- Área principal dinâmica -->
       <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
-        <!-- Aviso discreto de protótipo -->
-        <div class="rounded-xl bg-navy-900/90 border border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-          <span>
-            <strong class="text-cyan-300">Teste Local:</strong> Prévias sonoras sintetizadas via Web Audio API e links configuráveis no navegador.
-          </span>
-          <button
-            type="button"
-            onclick="openLinksModal()"
-            class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2 font-semibold cursor-pointer"
-          >
-            Editar links locais
-          </button>
+        <!-- Barra de controle de prévia + filtro rápido de status -->
+        <div class="rounded-2xl bg-navy-900/95 border border-slate-800 px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-xs">
+          <!-- Filtro rápido: Todos / Prontos / Em montagem -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 mr-1">Status do pack:</span>
+            <button
+              type="button"
+              id="filter-status-all"
+              onclick="setStatusFilter('all')"
+              class="px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              id="filter-status-ready"
+              onclick="setStatusFilter('ready')"
+              class="px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+            >
+              Prontos
+            </button>
+            <button
+              type="button"
+              id="filter-status-building"
+              onclick="setStatusFilter('building')"
+              class="px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer"
+            >
+              Em montagem
+            </button>
+          </div>
+
+          <!-- Seletor de duração da prévia (8s / 15s / 30s) -->
+          <div class="flex items-center gap-2">
+            <label for="preview-duration-select" class="text-[11px] font-semibold text-slate-400">
+              Prévia Web Audio:
+            </label>
+            <select
+              id="preview-duration-select"
+              onchange="updatePreviewDuration(this.value)"
+              class="px-2.5 py-1.5 rounded-lg bg-navy-950 text-cyan-300 font-bold border border-slate-700 focus:outline-none focus:border-cyan-400 cursor-pointer"
+            >
+              <option value="8">8 segundos</option>
+              <option value="15">15 segundos</option>
+              <option value="30">30 segundos</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Conteúdo da Aba: Pack de Músicas (Categorias + Grade de Packs OU Detalhe do Pack) -->
+        <!-- ABA 1: PACKS DO ESTÚDIO -->
+        <div id="tab-content-estudio" class="hidden space-y-6">
+          <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-amber-400/30 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-card-glow">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                  Projetos RGP Music Studio
+                </span>
+                <span class="text-xs text-slate-400">Apresentação integrada com capa, faixas e download direto</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Packs do <span class="text-amber-300">Estúdio</span>
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                Seleções e coleções projetadas pelo estúdio — abra qualquer pack para ouvir prévias com barra de progresso ou baixe direto pelo card.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="switchTab('musicas')"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-950 hover:bg-navy-800 text-cyan-300 border border-cyan-400/30 transition cursor-pointer"
+              >
+                Ver Todos os Estilos
+              </button>
+            </div>
+          </div>
+
+          <div id="studio-packs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Renderizado via JavaScript -->
+          </div>
+        </div>
+
+        <!-- ABA 2: ESTILOS & PACKS (GRADE OU DETALHE DO PACK) -->
         <div id="tab-content-musicas" class="space-y-6">
-          <!-- NÍVEL 3: Grade de Packs por Estilo -->
           <div id="level-3-packs" class="space-y-6">
-            <!-- Faixa de título da categoria selecionada -->
             <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div class="flex items-center gap-2 text-xs font-semibold text-cyan-300 mb-1">
-                  <span id="current-category-icon">⚡</span>
-                  <span id="current-category-breadcrumb">Pack de Músicas / Eletrônicas</span>
+                  <span id="current-category-icon">📻</span>
+                  <span id="current-category-breadcrumb">Pack de Músicas / Flash Back</span>
                 </div>
                 <h1 id="current-category-heading" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                  Eletrônicas
+                  Flash Back
                 </h1>
                 <p id="current-category-subtitle" class="mt-1 text-xs sm:text-sm text-slate-300">
-                  Selecione um pack abaixo para ver o resumo, ouvir prévias e baixar.
+                  Selecione um pack para conferir as faixas, ouvir prévias ou baixar direto.
                 </p>
               </div>
 
@@ -526,55 +565,65 @@
               </div>
             </div>
 
-            <!-- Grade de cards de packs/playlists bem alinhada -->
             <div id="packs-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
               <!-- Cards renderizados via JavaScript -->
             </div>
           </div>
 
-          <!-- NÍVEL 4: Visualização Detalhada do Pack Selecionado -->
+          <!-- DETALHE DO PACK SELECIONADO -->
           <div id="level-4-pack-detail" class="hidden space-y-6">
-            <!-- Barra superior do detalhe -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
-                onclick="backToPacksGrid()"
+                onclick="backFromDetail()"
                 class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 hover:bg-navy-850 text-slate-200 border border-slate-700/80 transition inline-flex items-center gap-2 cursor-pointer"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
-                <span>Voltar para Packs</span>
+                <span id="back-detail-label">Voltar</span>
               </button>
 
-              <span id="detail-category-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+              <span id="detail-category-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
                 Estilo
               </span>
             </div>
 
-            <!-- Card de resumo do pacote + botão Baixar Pack Completo -->
-            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-              <div class="space-y-2 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span id="detail-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
-                    ATUALIZADO
-                  </span>
-                  <span id="detail-track-count" class="text-xs text-slate-400">
-                    0 faixas incluídas
-                  </span>
+            <!-- Resumo do pack + ação de download direto -->
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-card-glow">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
+                <div id="detail-pack-cover-wrap" class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-slate-700/80 bg-navy-950 shrink-0 flex items-center justify-center">
+                  <img
+                    id="detail-pack-cover-img"
+                    src=""
+                    alt=""
+                    class="w-full h-full object-cover"
+                    onerror="handleCoverError(this)"
+                  />
                 </div>
-                <div id="detail-pack-cover-wrap" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-xl overflow-hidden border border-slate-800 bg-navy-950 mb-3">
-                  <img id="detail-pack-cover-img" src="" alt="" class="w-full h-full object-cover" />
+
+                <div class="space-y-2 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="detail-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                      PRONTO
+                    </span>
+                    <span id="detail-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                      Pronto
+                    </span>
+                    <span id="detail-track-count" class="text-xs text-slate-400">
+                      0 faixas incluídas
+                    </span>
+                  </div>
+                  <h2 id="detail-pack-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    Título do Pack
+                  </h2>
+                  <p id="detail-pack-description" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                    Resumo do pacote selecionado.
+                  </p>
+                  <p id="detail-pack-link-hint" class="text-[11px] text-slate-400 break-all">
+                    Link do pacote: não configurado
+                  </p>
                 </div>
-                <h2 id="detail-pack-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                  Título do Pack
-                </h2>
-                <p id="detail-pack-description" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                  Resumo do pacote selecionado.
-                </p>
-                <p id="detail-pack-link-hint" class="text-[11px] text-slate-400 break-all">
-                  Link do pacote: não configurado (usando modo simulação local)
-                </p>
               </div>
 
               <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
@@ -586,7 +635,7 @@
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                   </svg>
-                  <span>Baixar Pack Completo</span>
+                  <span>Baixar Pack Direto</span>
                 </button>
 
                 <button
@@ -599,13 +648,13 @@
               </div>
             </div>
 
-            <!-- Lista de faixas do pack -->
-            <div class="rounded-2xl bg-navy-900 border border-slate-800 overflow-hidden">
-              <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+            <!-- Lista de faixas com barra de progresso em tempo real -->
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 overflow-hidden shadow-card-glow">
+              <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm sm:text-base font-extrabold text-white">
                   Faixas do Pack
                 </h3>
-                <span id="playing-status-label" class="text-xs text-cyan-300 font-medium">
+                <span id="playing-status-label" class="text-xs text-cyan-300 font-semibold">
                   Nenhuma prévia tocando
                 </span>
               </div>
@@ -617,77 +666,77 @@
           </div>
         </div>
 
-        <!-- Conteúdo da Aba: Seus Bônus -->
+        <!-- ABA 3: SEUS BÔNUS -->
         <div id="tab-content-bonus" class="hidden space-y-5">
           <div class="rounded-2xl bg-navy-900 border border-slate-800 p-6">
-            <h2 class="text-xl sm:text-2xl font-black text-white">Seus Bônus de Teste</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Seus Bônus</h2>
             <p class="mt-1.5 text-sm text-slate-300">
-              Materiais extras e pastas complementares para compartilhar com seus amigos durante os testes.
+              Seleções especiais e materiais complementares do RGP Music Studio.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 flex flex-col justify-between gap-4 shadow-card-glow">
               <div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
-                  Bônus 01
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                  Bônus 01 • Pronto
                 </span>
-                <h3 class="mt-3 text-lg font-extrabold text-white">Seleção de Abertura & Aquecimento</h3>
+                <h3 class="mt-3 text-lg font-extrabold text-white">Românticas Inesquecíveis — Internacionais Vol. 01</h3>
                 <p class="mt-1 text-xs sm:text-sm text-slate-300">
-                  Pacote extra com faixas de entrada para testar organização de pastas e velocidade de download.
+                  Acesso direto ao pack especial de clássicos internacionais com capa e link configurado.
                 </p>
               </div>
               <button
                 type="button"
-                onclick="triggerDownloadAction('Bônus: Seleção de Abertura', getConfiguredPackUrl('pack-eletronica-nov-dez-26'))"
-                class="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
+                onclick="triggerDownloadAction('Românticas Inesquecíveis — Internacionais Vol. 01', getConfiguredPackUrl('pack-romanticas-internacionais-vol-01'))"
+                class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition cursor-pointer"
               >
-                Abrir / Baixar Bônus
+                Baixar Bônus Direto
               </button>
             </div>
 
-            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 flex flex-col justify-between gap-4 shadow-card-glow">
               <div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
-                  Bônus 02
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                  Bônus 02 • Curadoria
                 </span>
-                <h3 class="mt-3 text-lg font-extrabold text-white">Roteiro de Organização de Acervo</h3>
+                <h3 class="mt-3 text-lg font-extrabold text-white">RGP Sessions — Noite Clássica Vol. 01</h3>
                 <p class="mt-1 text-xs sm:text-sm text-slate-300">
-                  Guia rápido para padronizar nomes de arquivos, estilos e links antes de abrir uma versão paga no futuro.
+                  Abra o pack do estúdio para conferência das faixas, prévia em áudio e download direto.
                 </p>
               </div>
               <button
                 type="button"
-                onclick="showToast('Dica: mantenha pastas por estilo e ano/mês para facilitar o acesso dos usuários.', 'info')"
+                onclick="openPackDetail('pack-rgp-noite-classica-vol-01', 'bonus')"
                 class="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-navy-850 hover:bg-navy-800 text-amber-200 border border-amber-400/30 transition cursor-pointer"
               >
-                Ver Dica de Organização
+                Abrir Pack Bônus
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Conteúdo da Aba: Ajuda -->
+        <!-- ABA 4: AJUDA -->
         <div id="tab-content-ajuda" class="hidden space-y-4">
-          <div class="rounded-2xl bg-navy-900 border border-slate-800 p-6 space-y-4">
-            <h2 class="text-xl sm:text-2xl font-black text-white">Como usar este protótipo com seus amigos</h2>
+          <div class="rounded-2xl bg-navy-900 border border-slate-800 p-6 space-y-4 shadow-card-glow">
+            <h2 class="text-xl sm:text-2xl font-black text-white">Guia Rápido — RGP Music Studio</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-300">
-              <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4 space-y-1.5">
-                <p class="font-bold text-cyan-300">1. Sem custo agora</p>
+              <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-1.5">
+                <p class="font-bold text-cyan-300">1. Packs do Estúdio</p>
                 <p class="leading-relaxed">
-                  Você pode abrir este arquivo <code class="text-slate-200">index.html</code> direto no navegador ou hospedar gratuitamente em páginas estáticas para testes iniciais.
+                  Centraliza os packs projetados pelo RGP Music Studio com capa, status (Pronto ou Em montagem), lista de faixas e botão de download direto.
                 </p>
               </div>
-              <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4 space-y-1.5">
-                <p class="font-bold text-cyan-300">2. Configure seus links</p>
+              <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-1.5">
+                <p class="font-bold text-emerald-300">2. Prévia com Progresso</p>
                 <p class="leading-relaxed">
-                  Clique em <strong>Configurar Links (Local)</strong> para colar links reais de nuvem (como Google Drive) ou URLs diretas de áudio. Tudo fica salvo no <code class="text-slate-200">localStorage</code>.
+                  Escolha 8s, 15s ou 30s no seletor superior e acompanhe a barra de progresso em tempo real durante a reprodução via Web Audio API.
                 </p>
               </div>
-              <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4 space-y-1.5">
-                <p class="font-bold text-cyan-300">3. Evolução futura</p>
+              <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-4 space-y-1.5">
+                <p class="font-bold text-amber-300">3. Links Locais</p>
                 <p class="leading-relaxed">
-                  Quando decidir cobrar ou liberar para mais pessoas, adicione autenticação, controle de acesso e verificação de direitos de uso do catálogo.
+                  Clique em <strong>Configurar Links (Local)</strong> para definir ou atualizar as URLs de cada pack com persistência automática no <code class="text-slate-200">localStorage</code>.
                 </p>
               </div>
             </div>
@@ -698,7 +747,7 @@
   </section>
 
   <!-- =====================================================================
-       MODAL DISCRETO: CONFIGURAR LINKS (LOCAL)
+       MODAL: CONFIGURAR LINKS (LOCAL)
        ===================================================================== -->
   <div
     id="links-modal"
@@ -708,14 +757,13 @@
     aria-labelledby="links-modal-title"
   >
     <div class="w-full max-w-2xl rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <!-- Cabeçalho do modal -->
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
         <div>
           <h2 id="links-modal-title" class="text-base sm:text-lg font-extrabold text-white">
             Configurar Links (Local)
           </h2>
           <p class="text-xs text-slate-400">
-            Salvo automaticamente no <code class="text-slate-300">localStorage</code> deste navegador para testes com amigos.
+            Salvo automaticamente no <code class="text-slate-300">localStorage</code> deste navegador.
           </p>
         </div>
         <button
@@ -730,33 +778,17 @@
         </button>
       </div>
 
-      <!-- Corpo do modal -->
-      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
         <div class="rounded-xl bg-navy-950/90 border border-slate-800 p-3.5 text-xs text-slate-300 leading-relaxed">
-          Cole links de download (ex.: pasta do Google Drive ou link direto) para cada pack e, se quiser, uma URL de áudio (<code class="text-cyan-300">.mp3</code> / <code class="text-cyan-300">.ogg</code> / <code class="text-cyan-300">.wav</code>) para prévia real. Se deixar a prévia em branco, o protótipo toca uma prévia sonora simples via Web Audio API sem erros.
+          Cole links de download direto ou de pasta para cada pack. Packs sem link configurado disparam um download de teste local com notificação discreta.
         </div>
 
-        <div class="space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">
-            Links de Download dos Packs
-          </h3>
-          <div id="modal-pack-links-container" class="space-y-3">
-            <!-- Campos gerados via JS -->
-          </div>
-        </div>
-
-        <div class="space-y-3 pt-2 border-t border-slate-800">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">
-            URL de Prévia de Áudio por Faixa (Opcional)
-          </h3>
-          <div id="modal-track-previews-container" class="space-y-3">
-            <!-- Campos gerados via JS -->
-          </div>
+        <div id="modal-pack-links-container" class="space-y-3">
+          <!-- Gerado via JS -->
         </div>
       </div>
 
-      <!-- Rodapé do modal -->
-      <div class="px-5 py-4 border-t border-slate-800 bg-navy-950/60 flex flex-wrap items-center justify-between gap-3">
+      <div class="px-5 py-4 border-t border-slate-800 bg-navy-950/70 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onclick="resetLocalLinks()"
@@ -785,7 +817,7 @@
     </div>
   </div>
 
-  <!-- Notificação discreta (sem alert/confirm) -->
+  <!-- Notificações toast discretas -->
   <div
     id="toast-container"
     class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"
@@ -793,15 +825,15 @@
 
   <script>
     /* =====================================================================
-       DADOS DO PROTÓTIPO E CHAVE DO LOCALSTORAGE
+       DADOS DO CATÁLOGO RGP MUSIC STUDIO & PERSISTÊNCIA LOCAL
        ===================================================================== */
-    const STORAGE_KEY = 'pack_de_musicas_local_links_v1';
+    const STORAGE_KEY = 'rgp_music_studio_links_v3';
 
     const CATEGORIES = [
+      { id: 'flash-back', label: 'Flash Back', icon: '📻', desc: 'Clássicos românticos e seleções especiais que marcaram épocas.' },
       { id: 'eletronicas', label: 'Eletrônicas', icon: '⚡', desc: 'Batidas eletrônicas, remixes e sets para pista e teste de repertório.' },
       { id: 'dancas', label: 'Danças', icon: '💃', desc: 'Ritmos dançantes e playlists animadas para aquecimento.' },
       { id: 'nacionais-remix', label: 'Nacionais Remix', icon: '🇧🇷', desc: 'Versões remixadas de faixas nacionais em coleções organizadas.' },
-      { id: 'flash-back', label: 'Flash Back', icon: '📻', desc: 'Clássicos que marcaram épocas reunidos em pacotes temáticos.' },
       { id: 'dance', label: 'Dance', icon: '🎧', desc: 'Clássicos e novidades dance para playlists rápidas.' },
       { id: 'sertanejo', label: 'Sertanejo', icon: '🤠', desc: 'Pacotes organizados de sertanejo para diferentes momentos.' },
       { id: 'forro', label: 'Forró', icon: '🪗', desc: 'Coletâneas de forró prontas para conferir e baixar.' },
@@ -810,177 +842,288 @@
 
     const DEFAULT_PACKS = [
       {
+        id: 'pack-romanticas-internacionais-vol-01',
+        module: 'pack-musicas',
+        categoryId: 'flash-back',
+        studioPack: true,
+        status: 'ready', // 'ready' = Pronto | 'building' = Em montagem
+        title: 'Românticas Inesquecíveis — Internacionais Vol. 01',
+        badge: 'RGP • VOL. 01',
+        coverUrl: 'capa-romanticas-internacionais-vol-01.jpg',
+        fallbackCover: 'https://placehold.co/600x600/07132e/22d3ee?text=RGP+ROMANTICAS+VOL.01',
+        summary: 'Coletânea especial com clássicos românticos internacionais dos anos 80 e 90 selecionados pelo RGP Music Studio com download direto.',
+        downloadUrl: 'https://drive.google.com/drive/folders/13PUqrc435mTjR2Fc3iNRMH6n0pJiwZFb?usp=sharing',
+        tracks: [
+          { id: 'tr-rom-01', title: 'Whitney Houston — I Will Always Love You', artist: 'Internacionais Anos 80/90', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rom-02', title: 'Bryan Adams — (Everything I Do) I Do It for You', artist: 'Internacionais Anos 80/90', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rom-03', title: 'Berlin — Take My Breath Away', artist: 'Internacionais Anos 80/90', freq: 261.63, previewUrl: '' },
+          { id: 'tr-rom-04', title: 'Celine Dion — Because You Loved Me', artist: 'Internacionais Anos 80/90', freq: 293.66, previewUrl: '' },
+          { id: 'tr-rom-05', title: 'Foreigner — I Want to Know What Love Is', artist: 'Internacionais Anos 80/90', freq: 329.63, previewUrl: '' },
+          { id: 'tr-rom-06', title: 'Roxette — Listen to Your Heart', artist: 'Internacionais Anos 80/90', freq: 349.23, previewUrl: '' }
+        ]
+      },
+      {
+        id: 'pack-rgp-noite-classica-vol-01',
+        module: 'pack-musicas',
+        categoryId: 'dance',
+        studioPack: true,
+        status: 'ready',
+        title: 'RGP Sessions — Noite Clássica Vol. 01',
+        badge: 'ESTÚDIO RGP',
+        coverUrl: 'https://placehold.co/600x600/0b1e47/fbbf24?text=RGP+NOITE+CLASSICA',
+        fallbackCover: 'https://placehold.co/600x600/07132e/fbbf24?text=RGP+SESSIONS',
+        summary: 'Pack projetado pelo RGP Music Studio reunindo faixas de clima noturno e melódico, pronto para prévia com progresso e download direto.',
+        downloadUrl: '',
+        tracks: [
+          { id: 'tr-rgp-201', title: 'Aurora em Sintetizador', artist: 'RGP Music Studio', freq: 220.0, previewUrl: '' },
+          { id: 'tr-rgp-202', title: 'Horizonte de Ciano', artist: 'RGP Music Studio', freq: 277.18, previewUrl: '' },
+          { id: 'tr-rgp-203', title: 'Eco das Madrugadas', artist: 'RGP Music Studio', freq: 329.63, previewUrl: '' }
+        ]
+      },
+      {
+        id: 'pack-rgp-pista-prime-vol-01',
+        module: 'pack-musicas',
+        categoryId: 'eletronicas',
+        studioPack: true,
+        status: 'building',
+        title: 'RGP Pista Prime — Edição Especial',
+        badge: 'EM MONTAGEM RGP',
+        coverUrl: 'https://placehold.co/600x600/07132e/34d399?text=RGP+PISTA+PRIME',
+        fallbackCover: 'https://placehold.co/600x600/07132e/34d399?text=RGP+PISTA',
+        summary: 'Pack em montagem pelo RGP Music Studio com faixas de teste já disponíveis para prévia e simulação de download direto.',
+        downloadUrl: '',
+        tracks: [
+          { id: 'tr-rgp-301', title: 'Impulso Principal', artist: 'RGP Music Studio', freq: 246.94, previewUrl: '' },
+          { id: 'tr-rgp-302', title: 'Baixo & Precisão', artist: 'RGP Music Studio', freq: 293.66, previewUrl: '' }
+        ]
+      },
+      {
         id: 'pack-eletronica-nov-dez-26',
         module: 'pack-musicas',
         categoryId: 'eletronicas',
+        studioPack: false,
+        status: 'ready',
         title: 'Eletrônicas — Edição Nov/Dez',
         badge: 'ATUALIZADO',
+        coverUrl: 'https://placehold.co/600x600/07132e/22d3ee?text=ELETRONICAS',
+        fallbackCover: 'https://placehold.co/600x600/07132e/22d3ee?text=ELETRONICAS',
         summary: 'Pacote de músicas eletrônicas com faixas selecionadas e prévia rápida no navegador.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-101', title: 'Horizonte Elétrico', artist: 'Projeto Demo', duration: '0:08', freq: 220, previewUrl: '' },
-          { id: 'tr-102', title: 'Pulso Noturno', artist: 'Estúdio Local', duration: '0:08', freq: 261.63, previewUrl: '' },
-          { id: 'tr-103', title: 'Frequência Baixa', artist: 'Seleção Pack', duration: '0:08', freq: 329.63, previewUrl: '' }
+          { id: 'tr-101', title: 'Horizonte Elétrico', artist: 'RGP Curadoria', freq: 220, previewUrl: '' },
+          { id: 'tr-102', title: 'Pulso Noturno', artist: 'RGP Curadoria', freq: 261.63, previewUrl: '' },
+          { id: 'tr-103', title: 'Frequência Baixa', artist: 'RGP Curadoria', freq: 329.63, previewUrl: '' }
         ]
       },
       {
         id: 'pack-dancas-2026',
         module: 'pack-musicas',
         categoryId: 'dancas',
+        studioPack: false,
+        status: 'building',
         title: 'Danças & Ritmos 2026',
-        badge: 'NOVO',
-        summary: 'Seleção ritmada para testar playlists de dança e compartilhamento em nuvem.',
+        badge: 'EM MONTAGEM',
+        coverUrl: 'https://placehold.co/600x600/07132e/22d3ee?text=DANCAS+2026',
+        fallbackCover: 'https://placehold.co/600x600/07132e/22d3ee?text=DANCAS',
+        summary: 'Seleção ritmada em montagem para playlists de dança e teste de repertório.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-104', title: 'Passo no Salão', artist: 'Coletânea Base', duration: '0:08', freq: 293.66, previewUrl: '' },
-          { id: 'tr-105', title: 'Movimento Livre', artist: 'Equipe Teste', duration: '0:08', freq: 349.23, previewUrl: '' }
+          { id: 'tr-104', title: 'Passo no Salão', artist: 'Coletânea Base', freq: 293.66, previewUrl: '' },
+          { id: 'tr-105', title: 'Movimento Livre', artist: 'Coletânea Base', freq: 349.23, previewUrl: '' }
         ]
       },
       {
         id: 'pack-nacionais-remix',
         module: 'pack-musicas',
         categoryId: 'nacionais-remix',
+        studioPack: false,
+        status: 'ready',
         title: 'Nacionais Remix Vol. 01',
         badge: 'REMIX',
-        summary: 'Coletânea de remixes nacionais agrupada para navegação simples e download rápido.',
+        coverUrl: 'https://placehold.co/600x600/07132e/fbbf24?text=NACIONAIS+REMIX',
+        fallbackCover: 'https://placehold.co/600x600/07132e/fbbf24?text=REMIX',
+        summary: 'Coletânea de remixes nacionais agrupada para navegação simples e download direto.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-106', title: 'Brisa Tropical (Edit)', artist: 'Lab Nacional', duration: '0:08', freq: 246.94, previewUrl: '' },
-          { id: 'tr-107', title: 'Caminho do Sol (Mix)', artist: 'Lab Nacional', duration: '0:08', freq: 293.66, previewUrl: '' }
-        ]
-      },
-      {
-        id: 'pack-romanticas-internacionais-vol-01',
-        module: 'pack-musicas',
-        categoryId: 'flash-back',
-        title: 'Românticas Inesquecíveis — Internacionais Vol. 01',
-        badge: 'VOL. 01 • 20 FAIXAS',
-        coverUrl: 'capa-romanticas-internacionais-vol-01.jpg',
-        summary: 'Coletânea especial com 20 clássicos românticos internacionais dos anos 80 e 90 selecionados pelo RGP Music Studio.',
-        downloadUrl: 'https://drive.google.com/drive/folders/13PUqrc435mTjR2Fc3iNRMH6n0pJiwZFb?usp=sharing',
-        tracks: [
-          { id: 'tr-rom-01', title: '001 - Whitney Houston - I Will Always Love You - Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:30', freq: 220.0, previewUrl: '' },
-          { id: 'tr-rom-02', title: '002 - Celine Dion - My Heart Will Go On -  Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:30', freq: 246.94, previewUrl: '' },
-          { id: 'tr-rom-03', title: '003 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
-          { id: 'tr-rom-04', title: '004 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
-          { id: 'tr-rom-05', title: '005 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
-          { id: 'tr-rom-06', title: '006 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
-          { id: 'tr-rom-07', title: '007 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
-          { id: 'tr-rom-08', title: '008 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
-          { id: 'tr-rom-09', title: '009 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
-          { id: 'tr-rom-10', title: '010 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
-          { id: 'tr-rom-11', title: '011 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
-          { id: 'tr-rom-12', title: '012 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
-          { id: 'tr-rom-13', title: '013 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
-          { id: 'tr-rom-14', title: '014 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
-          { id: 'tr-rom-15', title: '015 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' },
-          { id: 'tr-rom-16', title: '016 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 220.0, previewUrl: '' },
-          { id: 'tr-rom-17', title: '017 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 246.94, previewUrl: '' },
-          { id: 'tr-rom-18', title: '018 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 261.63, previewUrl: '' },
-          { id: 'tr-rom-19', title: '019 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 293.66, previewUrl: '' },
-          { id: 'tr-rom-20', title: '020 - Faixa Selecionada Vol. 01', artist: 'Internacionais Anos 80/90', duration: '0:08', freq: 329.63, previewUrl: '' }
+          { id: 'tr-106', title: 'Brisa Tropical (Edit)', artist: 'Lab Nacional', freq: 246.94, previewUrl: '' },
+          { id: 'tr-107', title: 'Caminho do Sol (Mix)', artist: 'Lab Nacional', freq: 293.66, previewUrl: '' }
         ]
       },
       {
         id: 'pack-flashback-classicos',
         module: 'pack-musicas',
         categoryId: 'flash-back',
+        studioPack: false,
+        status: 'ready',
         title: 'Flash Back Essencial',
         badge: 'CLÁSSICO',
-        summary: 'Faixas nostálgicas reunidas em um pacote leve para teste com amigos.',
+        coverUrl: 'https://placehold.co/600x600/07132e/fbbf24?text=FLASH+BACK',
+        fallbackCover: 'https://placehold.co/600x600/07132e/fbbf24?text=FLASH+BACK',
+        summary: 'Faixas nostálgicas reunidas em um pacote leve para prévia e download direto.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-108', title: 'Luzes da Década', artist: 'Arquivo Retrô', duration: '0:08', freq: 196.0, previewUrl: '' },
-          { id: 'tr-109', title: 'Sinal de Fita', artist: 'Arquivo Retrô', duration: '0:08', freq: 246.94, previewUrl: '' }
+          { id: 'tr-108', title: 'Luzes da Década', artist: 'Arquivo Retrô', freq: 196.0, previewUrl: '' },
+          { id: 'tr-109', title: 'Sinal de Fita', artist: 'Arquivo Retrô', freq: 246.94, previewUrl: '' }
         ]
       },
       {
         id: 'pack-dance-pista',
         module: 'pack-musicas',
         categoryId: 'dance',
+        studioPack: false,
+        status: 'ready',
         title: 'Dance Floor Selection',
         badge: 'PLAYLIST',
+        coverUrl: 'https://placehold.co/600x600/07132e/22d3ee?text=DANCE+FLOOR',
+        fallbackCover: 'https://placehold.co/600x600/07132e/22d3ee?text=DANCE',
         summary: 'Pacote direto ao ponto com faixas de energia constante.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-110', title: 'Eco da Pista', artist: 'Synth Lab', duration: '0:08', freq: 311.13, previewUrl: '' },
-          { id: 'tr-111', title: 'Madrugada Ativa', artist: 'Synth Lab', duration: '0:08', freq: 392.0, previewUrl: '' }
+          { id: 'tr-110', title: 'Eco da Pista', artist: 'Synth Lab', freq: 311.13, previewUrl: '' },
+          { id: 'tr-111', title: 'Madrugada Ativa', artist: 'Synth Lab', freq: 392.0, previewUrl: '' }
         ]
       },
       {
         id: 'pack-sertanejo-selecao',
         module: 'pack-musicas',
         categoryId: 'sertanejo',
+        studioPack: false,
+        status: 'building',
         title: 'Sertanejo Seleção Especial',
-        badge: 'DESTAQUE',
-        summary: 'Pack temático de sertanejo pronto para receber seu link de pasta no Google Drive.',
+        badge: 'EM MONTAGEM',
+        coverUrl: 'https://placehold.co/600x600/07132e/fbbf24?text=SERTANEJO',
+        fallbackCover: 'https://placehold.co/600x600/07132e/fbbf24?text=SERTANEJO',
+        summary: 'Pack temático de sertanejo em montagem para receber seu link de download.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-112', title: 'Estrada de Chão', artist: 'Acervo Sertanejo', duration: '0:08', freq: 220.0, previewUrl: '' },
-          { id: 'tr-113', title: 'Tarde no Interior', artist: 'Acervo Sertanejo', duration: '0:08', freq: 277.18, previewUrl: '' }
+          { id: 'tr-112', title: 'Estrada de Chão', artist: 'Acervo Sertanejo', freq: 220.0, previewUrl: '' },
+          { id: 'tr-113', title: 'Tarde no Interior', artist: 'Acervo Sertanejo', freq: 277.18, previewUrl: '' }
         ]
       },
       {
         id: 'pack-forro-pe-de-serra',
         module: 'pack-musicas',
         categoryId: 'forro',
+        studioPack: false,
+        status: 'ready',
         title: 'Forró & Arrasta-Pé',
         badge: 'FESTIVAL',
+        coverUrl: 'https://placehold.co/600x600/07132e/fbbf24?text=FORRO',
+        fallbackCover: 'https://placehold.co/600x600/07132e/fbbf24?text=FORRO',
         summary: 'Coletânea de forró estruturada para fácil consulta por estilo.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-114', title: 'Sanfona Acesa', artist: 'Grupo Regional', duration: '0:08', freq: 261.63, previewUrl: '' },
-          { id: 'tr-115', title: 'Zabumba em Festa', artist: 'Grupo Regional', duration: '0:08', freq: 329.63, previewUrl: '' }
+          { id: 'tr-114', title: 'Sanfona Acesa', artist: 'Grupo Regional', freq: 261.63, previewUrl: '' },
+          { id: 'tr-115', title: 'Zabumba em Festa', artist: 'Grupo Regional', freq: 329.63, previewUrl: '' }
         ]
       },
       {
         id: 'pack-mpb-essencial',
         module: 'pack-musicas',
         categoryId: 'mpb',
+        studioPack: false,
+        status: 'ready',
         title: 'MPB Harmonia & Voz',
         badge: 'CURADORIA',
+        coverUrl: 'https://placehold.co/600x600/07132e/22d3ee?text=MPB',
+        fallbackCover: 'https://placehold.co/600x600/07132e/22d3ee?text=MPB',
         summary: 'Seleção de MPB organizada para audição tranquila e teste do painel.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-116', title: 'Verso e Violão', artist: 'Coletivo MPB', duration: '0:08', freq: 196.0, previewUrl: '' },
-          { id: 'tr-117', title: 'Maré Calma', artist: 'Coletivo MPB', duration: '0:08', freq: 246.94, previewUrl: '' }
+          { id: 'tr-116', title: 'Verso e Violão', artist: 'Coletivo MPB', freq: 196.0, previewUrl: '' },
+          { id: 'tr-117', title: 'Maré Calma', artist: 'Coletivo MPB', freq: 246.94, previewUrl: '' }
         ]
       },
       {
         id: 'discografia-especial-01',
         module: 'discografias',
         categoryId: 'mpb',
+        studioPack: false,
+        status: 'ready',
         title: 'Discografia Especial — Vol. 01',
         badge: 'DISCOGRAFIA',
+        coverUrl: 'https://placehold.co/600x600/07132e/fbbf24?text=DISCOGRAFIA+01',
+        fallbackCover: 'https://placehold.co/600x600/07132e/fbbf24?text=DISCOGRAFIA',
         summary: 'Coletânea estendida no painel de Discografias para testar múltiplas faixas.',
         downloadUrl: '',
         tracks: [
-          { id: 'tr-201', title: 'Faixa de Abertura I', artist: 'Catálogo Discografia', duration: '0:08', freq: 220.0, previewUrl: '' },
-          { id: 'tr-202', title: 'Faixa de Abertura II', artist: 'Catálogo Discografia', duration: '0:08', freq: 293.66, previewUrl: '' }
+          { id: 'tr-201', title: 'Faixa de Abertura I', artist: 'Catálogo Discografia', freq: 220.0, previewUrl: '' },
+          { id: 'tr-202', title: 'Faixa de Abertura II', artist: 'Catálogo Discografia', freq: 293.66, previewUrl: '' }
         ]
       }
     ];
 
     /* =====================================================================
-       ESTADO DA INTERFACE E ÁUDIO
+       ESTADO DA APLICAÇÃO E ÁUDIO COM BARRA DE PROGRESSO
        ===================================================================== */
     let packsData = loadPacksData();
     let currentModule = 'pack-musicas';
     let currentCategory = 'flash-back';
-    let currentTab = 'musicas';
+    let currentTab = 'estudio';
+    let statusFilter = 'all'; // 'all' | 'ready' | 'building'
     let selectedPackId = null;
+    let detailOriginTab = 'estudio';
     let searchQuery = '';
+    let previewDurationSec = 8; // 8, 15 ou 30 segundos
 
-    // Controle de áudio (HTMLAudioElement para URL externa ou Web Audio API para prévia local sem erros)
     let audioCtx = null;
     let synthNodes = null;
     let synthTimer = null;
-    let htmlAudio = null;
+    let progressRafId = null;
+    let previewStartTimeMs = 0;
+    let previewTotalDurationMs = 8000;
     let playingTrackId = null;
 
-    /**
-     * Carrega dados do localStorage com fallback seguro em try/catch.
-     */
+    function formatSecondsLabel(sec) {
+      const n = Number(sec) || 8;
+      return `0:${String(n).padStart(2, '0')}`;
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'building') {
+        return `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Em montagem</span>`;
+      }
+      return `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">Pronto</span>`;
+    }
+
+    function matchesStatusFilter(pack) {
+      if (statusFilter === 'ready') return pack.status === 'ready';
+      if (statusFilter === 'building') return pack.status === 'building';
+      return true;
+    }
+
+    function setStatusFilter(nextFilter) {
+      statusFilter = ['all', 'ready', 'building'].includes(nextFilter) ? nextFilter : 'all';
+      renderStatusFilterButtons();
+      renderActiveTab();
+    }
+
+    function renderStatusFilterButtons() {
+      const map = {
+        all: document.getElementById('filter-status-all'),
+        ready: document.getElementById('filter-status-ready'),
+        building: document.getElementById('filter-status-building')
+      };
+      Object.entries(map).forEach(([key, btn]) => {
+        if (!btn) return;
+        const active = statusFilter === key;
+        btn.className = active
+          ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-cyan-400 text-navy-950 transition cursor-pointer'
+          : 'px-3 py-1 rounded-lg text-xs font-semibold bg-navy-950 text-slate-300 hover:text-white border border-slate-800 transition cursor-pointer';
+      });
+    }
+
+    function updatePreviewDuration(value) {
+      const parsed = parseInt(value, 10);
+      previewDurationSec = [8, 15, 30].includes(parsed) ? parsed : 8;
+      if (playingTrackId) {
+        stopPreview();
+      } else if (selectedPackId && !document.getElementById('level-4-pack-detail').classList.contains('hidden')) {
+        renderPackDetail(selectedPackId);
+      }
+      showToast(`Duração da prévia ajustada para ${previewDurationSec} segundos.`, 'info');
+    }
+
     function loadPacksData() {
       const clonedDefaults = JSON.parse(JSON.stringify(DEFAULT_PACKS));
       try {
@@ -989,45 +1132,30 @@
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return clonedDefaults;
 
-        // Mescla links salvos de packs e prévias de faixas sobre a estrutura padrão
         return clonedDefaults.map((pack) => {
           const savedPack = parsed.packs && parsed.packs[pack.id];
           const downloadUrl = savedPack && typeof savedPack.downloadUrl === 'string'
             ? savedPack.downloadUrl
             : pack.downloadUrl;
-
-          const tracks = pack.tracks.map((track) => {
-            const previewUrl = parsed.tracks && typeof parsed.tracks[track.id] === 'string'
-              ? parsed.tracks[track.id]
-              : track.previewUrl;
-            return { ...track, previewUrl };
-          });
-
-          return { ...pack, downloadUrl, tracks };
+          return { ...pack, downloadUrl };
         });
       } catch (err) {
-        console.warn('Falha ao ler localStorage, usando dados padrão:', err);
+        console.warn('Falha ao ler localStorage:', err);
         return clonedDefaults;
       }
     }
 
-    /**
-     * Salva os links configurados no localStorage.
-     */
     function persistLinksToStorage() {
       try {
-        const payload = { packs: {}, tracks: {} };
+        const payload = { packs: {} };
         packsData.forEach((pack) => {
           payload.packs[pack.id] = { downloadUrl: pack.downloadUrl || '' };
-          pack.tracks.forEach((track) => {
-            payload.tracks[track.id] = track.previewUrl || '';
-          });
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         return true;
       } catch (err) {
         console.error('Erro ao salvar no localStorage:', err);
-        showToast('Não foi possível salvar no navegador. Verifique as permissões.', 'error');
+        showToast('Não foi possível salvar os links no navegador.', 'error');
         return false;
       }
     }
@@ -1037,8 +1165,17 @@
       return found ? (found.downloadUrl || '').trim() : '';
     }
 
+    function handleCoverError(imgEl) {
+      const fallback = imgEl.getAttribute('data-fallback');
+      if (fallback && imgEl.src !== fallback) {
+        imgEl.src = fallback;
+      } else {
+        imgEl.src = 'https://placehold.co/600x600/07132e/22d3ee?text=RGP+MUSIC+STUDIO';
+      }
+    }
+
     /* =====================================================================
-       NAVEGAÇÃO ENTRE NÍVEIS E ABAS
+       NAVEGAÇÃO E FILTRAGEM
        ===================================================================== */
     function goHome() {
       stopPreview();
@@ -1048,15 +1185,16 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openPanel(moduleId) {
+    function openPanel(moduleId, initialTab = 'estudio') {
       stopPreview();
       currentModule = moduleId === 'discografias' ? 'discografias' : 'pack-musicas';
-      currentTab = 'musicas';
+      currentTab = initialTab;
       selectedPackId = null;
 
       document.getElementById('screen-home').classList.add('hidden');
       document.getElementById('screen-panel').classList.remove('hidden');
 
+      renderStatusFilterButtons();
       renderPanelHeaderAndSidebar();
       renderActiveTab();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1074,6 +1212,10 @@
 
     function selectCategory(categoryId) {
       stopPreview();
+      searchQuery = '';
+      const input = document.getElementById('panel-search-input');
+      if (input) input.value = '';
+      currentModule = 'pack-musicas';
       currentCategory = categoryId;
       currentTab = 'musicas';
       selectedPackId = null;
@@ -1093,10 +1235,11 @@
       renderActiveTab();
     }
 
-    function openPackDetail(packId) {
+    function openPackDetail(packId, originTab = 'musicas') {
       const pack = packsData.find((p) => p.id === packId);
       if (!pack) return;
       stopPreview();
+      detailOriginTab = originTab;
       selectedPackId = pack.id;
       currentModule = pack.module;
       currentCategory = pack.categoryId;
@@ -1106,9 +1249,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function backToPacksGrid() {
+    function backFromDetail() {
       stopPreview();
       selectedPackId = null;
+      currentTab = detailOriginTab === 'estudio' ? 'estudio' : 'musicas';
+      renderPanelHeaderAndSidebar();
       renderActiveTab();
     }
 
@@ -1118,10 +1263,6 @@
       selectedPackId = null;
       renderPanelHeaderAndSidebar();
       renderActiveTab();
-    }
-
-    function notifyFutureModule(moduleName) {
-      showToast(`"${moduleName}" está marcado como Em breve / Implantação futura.`, 'info');
     }
 
     /* =====================================================================
@@ -1147,16 +1288,19 @@
     }
 
     /* =====================================================================
-       RENDERIZAÇÃO DO CABEÇALHO, BARRA LATERAL E CONTEÚDO
+       RENDERIZAÇÃO DO CABEÇALHO, SIDEBAR E CONTEÚDO
        ===================================================================== */
     function renderPanelHeaderAndSidebar() {
       const titleEl = document.getElementById('header-module-title');
-      titleEl.textContent = currentModule === 'discografias'
-        ? 'Discografias • Pack de Músicas'
-        : 'Pack de Músicas';
+      if (currentTab === 'estudio') {
+        titleEl.textContent = 'Packs do Estúdio • RGP Music Studio';
+      } else if (currentModule === 'discografias') {
+        titleEl.textContent = 'Discografias • RGP Music Studio';
+      } else {
+        titleEl.textContent = 'Estilos & Packs • RGP Music Studio';
+      }
 
-      // Atualiza destaque das abas (desktop e mobile)
-      const tabNames = ['musicas', 'bonus', 'ajuda'];
+      const tabNames = ['estudio', 'musicas', 'bonus', 'ajuda'];
       tabNames.forEach((name) => {
         const dBtn = document.getElementById(`tab-${name}`);
         const mBtn = document.getElementById(`m-tab-${name}`);
@@ -1164,32 +1308,36 @@
 
         if (dBtn) {
           dBtn.className = active
-            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-navy-950 transition cursor-pointer'
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 text-navy-950 transition cursor-pointer'
             : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-navy-850 transition cursor-pointer';
         }
         if (mBtn) {
           mBtn.className = active
-            ? 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-400 text-navy-950 transition cursor-pointer'
-            : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 transition cursor-pointer';
+            ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-cyan-400 text-navy-950 transition cursor-pointer whitespace-nowrap'
+            : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 transition cursor-pointer whitespace-nowrap';
         }
       });
 
-      // Atualiza botões de módulo na sidebar
+      const estudioBtn = document.getElementById('sidebar-mod-estudio');
       const modMusicasBtn = document.getElementById('sidebar-mod-pack-musicas');
       const modDiscBtn = document.getElementById('sidebar-mod-discografias');
 
+      if (estudioBtn) {
+        estudioBtn.className = currentTab === 'estudio'
+          ? 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-amber-400/15 text-amber-200 border border-amber-400/35 transition cursor-pointer'
+          : 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-navy-850 transition cursor-pointer';
+      }
       if (modMusicasBtn) {
-        modMusicasBtn.className = currentModule === 'pack-musicas'
-          ? 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 transition cursor-pointer'
+        modMusicasBtn.className = (currentTab === 'musicas' && currentModule === 'pack-musicas')
+          ? 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 transition cursor-pointer'
           : 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-navy-850 transition cursor-pointer';
       }
       if (modDiscBtn) {
-        modDiscBtn.className = currentModule === 'discografias'
-          ? 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-200 border border-amber-400/30 transition cursor-pointer'
+        modDiscBtn.className = (currentTab === 'musicas' && currentModule === 'discografias')
+          ? 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-amber-400/15 text-amber-200 border border-amber-400/30 transition cursor-pointer'
           : 'w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-navy-850 transition cursor-pointer';
       }
 
-      // Renderiza lista de categorias de estilos musicais
       const catListEl = document.getElementById('category-menu-list');
       catListEl.innerHTML = CATEGORIES.map((cat) => {
         const isSelected = currentModule === 'pack-musicas' && currentTab === 'musicas' && !selectedPackId && !searchQuery && currentCategory === cat.id;
@@ -1210,14 +1358,21 @@
     }
 
     function renderActiveTab() {
+      const estudioEl = document.getElementById('tab-content-estudio');
       const musicasEl = document.getElementById('tab-content-musicas');
       const bonusEl = document.getElementById('tab-content-bonus');
       const ajudaEl = document.getElementById('tab-content-ajuda');
 
+      estudioEl.classList.add('hidden');
       musicasEl.classList.add('hidden');
       bonusEl.classList.add('hidden');
       ajudaEl.classList.add('hidden');
 
+      if (currentTab === 'estudio') {
+        estudioEl.classList.remove('hidden');
+        renderStudioPacksGrid();
+        return;
+      }
       if (currentTab === 'bonus') {
         bonusEl.classList.remove('hidden');
         return;
@@ -1240,6 +1395,89 @@
       }
     }
 
+    function renderStudioPacksGrid() {
+      const gridEl = document.getElementById('studio-packs-grid');
+      const studioPacks = packsData.filter((p) => p.studioPack && matchesStatusFilter(p));
+
+      if (studioPacks.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-navy-900 border border-slate-800 p-8 text-center space-y-3">
+            <p class="text-base font-bold text-white">Nenhum pack do estúdio neste filtro</p>
+            <p class="text-xs sm:text-sm text-slate-400">Altere o filtro de status acima para ver os demais packs do RGP Music Studio.</p>
+            <button
+              type="button"
+              onclick="setStatusFilter('all')"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
+            >
+              Mostrar Todos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = studioPacks.map((pack) => {
+        const catObj = CATEGORIES.find((c) => c.id === pack.categoryId);
+        const catLabel = catObj ? catObj.label : 'Estilo';
+        const cleanUrl = (pack.downloadUrl || '').trim();
+
+        return `
+          <article class="rounded-2xl bg-navy-900 border border-slate-800 hover:border-amber-400/50 p-5 flex flex-col justify-between transition shadow-card-glow">
+            <div>
+              <div class="mb-4 overflow-hidden rounded-xl border border-slate-800 bg-navy-950 aspect-square">
+                <img
+                  src="${escapeHtmlAttr(pack.coverUrl)}"
+                  data-fallback="${escapeHtmlAttr(pack.fallbackCover || '')}"
+                  alt="${escapeHtmlAttr(pack.title)}"
+                  onerror="handleCoverError(this)"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-300"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                    ${escapeHtml(pack.badge)}
+                  </span>
+                  ${getStatusBadgeHtml(pack.status)}
+                </div>
+                <span class="text-[11px] font-semibold text-cyan-300">
+                  ${escapeHtml(catLabel)} • ${pack.tracks.length} faixas
+                </span>
+              </div>
+
+              <h2 class="text-lg font-extrabold text-white leading-snug">
+                ${escapeHtml(pack.title)}
+              </h2>
+
+              <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${escapeHtml(pack.summary)}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onclick="openPackDetail('${pack.id}', 'estudio')"
+                class="py-2.5 px-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-navy-850 hover:bg-navy-800 text-slate-100 border border-slate-700 transition cursor-pointer"
+              >
+                Ver Faixas
+              </button>
+
+              <button
+                type="button"
+                onclick="triggerDownloadAction('${escapeHtmlAttr(pack.title)}', '${escapeHtmlAttr(cleanUrl)}')"
+                class="py-2.5 px-3.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition cursor-pointer"
+              >
+                Baixar Direto
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function renderPacksGrid() {
       const catObj = CATEGORIES.find((c) => c.id === currentCategory) || CATEGORIES[0];
       const iconEl = document.getElementById('current-category-icon');
@@ -1253,11 +1491,12 @@
 
       if (searchQuery) {
         iconEl.textContent = '🔎';
-        crumbEl.textContent = 'Busca no catálogo';
+        crumbEl.textContent = 'Busca instantânea';
         headingEl.textContent = `Resultados para "${searchQuery}"`;
-        subtitleEl.textContent = 'Exibindo packs e faixas correspondentes à sua pesquisa.';
+        subtitleEl.textContent = 'Exibindo packs e faixas correspondentes ao termo digitado.';
 
         filtered = packsData.filter((pack) => {
+          if (!matchesStatusFilter(pack)) return false;
           const inPack = pack.title.toLowerCase().includes(searchQuery) ||
             pack.summary.toLowerCase().includes(searchQuery);
           const inTracks = pack.tracks.some((t) =>
@@ -1270,14 +1509,14 @@
         iconEl.textContent = '💿';
         crumbEl.textContent = 'Discografias';
         headingEl.textContent = 'Discografias & Coletâneas';
-        subtitleEl.textContent = 'Catálogos completos agrupados para teste e organização.';
-        filtered = packsData.filter((p) => p.module === 'discografias');
+        subtitleEl.textContent = 'Coletâneas completas agrupadas para prévia e download direto.';
+        filtered = packsData.filter((p) => p.module === 'discografias' && matchesStatusFilter(p));
       } else {
         iconEl.textContent = catObj.icon;
-        crumbEl.textContent = `Pack de Músicas / ${catObj.label}`;
+        crumbEl.textContent = `Estilos & Packs / ${catObj.label}`;
         headingEl.textContent = catObj.label;
         subtitleEl.textContent = catObj.desc;
-        filtered = packsData.filter((p) => p.module === 'pack-musicas' && p.categoryId === catObj.id);
+        filtered = packsData.filter((p) => p.module === 'pack-musicas' && p.categoryId === catObj.id && matchesStatusFilter(p));
       }
 
       countEl.textContent = String(filtered.length);
@@ -1287,17 +1526,28 @@
           <div class="col-span-full rounded-2xl bg-navy-900 border border-slate-800 p-8 text-center space-y-3">
             <p class="text-base font-bold text-white">Nenhum pack encontrado</p>
             <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
-              Tente limpar a busca ou escolher outro estilo musical na barra lateral.
+              Ajuste o filtro de status, limpe a busca ou escolha outro estilo na barra lateral.
             </p>
-            ${searchQuery ? `
-              <button
-                type="button"
-                onclick="clearSearch()"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
-              >
-                Limpar busca
-              </button>
-            ` : ''}
+            <div class="flex items-center justify-center gap-2 pt-1">
+              ${statusFilter !== 'all' ? `
+                <button
+                  type="button"
+                  onclick="setStatusFilter('all')"
+                  class="px-4 py-2 rounded-xl text-xs font-bold bg-navy-850 hover:bg-navy-800 text-cyan-200 border border-slate-700 transition cursor-pointer"
+                >
+                  Filtro: Todos
+                </button>
+              ` : ''}
+              ${searchQuery ? `
+                <button
+                  type="button"
+                  onclick="clearSearch()"
+                  class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
+                >
+                  Limpar busca
+                </button>
+              ` : ''}
+            </div>
           </div>
         `;
         return;
@@ -1306,21 +1556,32 @@
       gridEl.innerHTML = filtered.map((pack) => {
         const packCategory = CATEGORIES.find((c) => c.id === pack.categoryId);
         const catLabel = packCategory ? packCategory.label : 'Estilo';
-        const hasLink = Boolean((pack.downloadUrl || '').trim());
-        const coverHtml = pack.coverUrl
-          ? `<div class="mb-4 overflow-hidden rounded-xl border border-slate-800 bg-navy-950 aspect-square">
-               <img src="${escapeHtmlAttr(pack.coverUrl)}" alt="${escapeHtmlAttr(pack.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300" loading="lazy" />
-             </div>`
-          : '';
+        const cleanUrl = (pack.downloadUrl || '').trim();
+        const hasLink = Boolean(cleanUrl);
 
         return `
-          <article class="rounded-2xl bg-navy-900 border border-slate-800 hover:border-cyan-400/50 p-5 flex flex-col justify-between transition">
+          <article class="rounded-2xl bg-navy-900 border border-slate-800 hover:border-cyan-400/50 p-5 flex flex-col justify-between transition shadow-card-glow">
             <div>
-              ${coverHtml}
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
-                  ${escapeHtml(pack.badge)}
-                </span>
+              ${pack.coverUrl ? `
+                <div class="mb-4 overflow-hidden rounded-xl border border-slate-800 bg-navy-950 aspect-square">
+                  <img
+                    src="${escapeHtmlAttr(pack.coverUrl)}"
+                    data-fallback="${escapeHtmlAttr(pack.fallbackCover || '')}"
+                    alt="${escapeHtmlAttr(pack.title)}"
+                    onerror="handleCoverError(this)"
+                    class="w-full h-full object-cover hover:scale-105 transition duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+                    ${escapeHtml(pack.badge)}
+                  </span>
+                  ${getStatusBadgeHtml(pack.status)}
+                </div>
                 <span class="text-[11px] font-medium text-slate-400">
                   ${escapeHtml(catLabel)}
                 </span>
@@ -1338,18 +1599,27 @@
             <div class="mt-5 pt-4 border-t border-slate-800/80 space-y-3">
               <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>${pack.tracks.length} faixa(s)</span>
-                <span class="${hasLink ? 'text-emerald-300 font-medium' : 'text-slate-400'}">
-                  ${hasLink ? 'Disponível no Drive' : 'Modo teste local'}
+                <span class="${hasLink ? 'text-emerald-300 font-semibold' : 'text-slate-400'}">
+                  ${hasLink ? 'Link configurado' : 'Download simulado'}
                 </span>
               </div>
 
-              <button
-                type="button"
-                onclick="openPackDetail('${pack.id}')"
-                class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
-              >
-                Abrir Pack
-              </button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="openPackDetail('${pack.id}', 'musicas')"
+                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-navy-850 hover:bg-navy-800 text-slate-100 border border-slate-700 transition cursor-pointer"
+                >
+                  Abrir Pack
+                </button>
+                <button
+                  type="button"
+                  onclick="triggerDownloadAction('${escapeHtmlAttr(pack.title)}', '${escapeHtmlAttr(cleanUrl)}')"
+                  class="py-2.5 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
+                >
+                  Baixar Direto
+                </button>
+              </div>
             </div>
           </article>
         `;
@@ -1367,16 +1637,41 @@
       const pack = packsData.find((p) => p.id === packId);
       if (!pack) return;
 
+      const backLabelEl = document.getElementById('back-detail-label');
+      if (backLabelEl) {
+        if (detailOriginTab === 'estudio') {
+          backLabelEl.textContent = 'Voltar para Packs do Estúdio';
+        } else if (detailOriginTab === 'bonus') {
+          backLabelEl.textContent = 'Voltar para Seus Bônus';
+        } else {
+          backLabelEl.textContent = 'Voltar para Estilos & Packs';
+        }
+      }
+
       const catObj = CATEGORIES.find((c) => c.id === pack.categoryId);
       document.getElementById('detail-category-pill').textContent = catObj ? catObj.label : 'Pack';
       document.getElementById('detail-badge').textContent = pack.badge;
-      document.getElementById('detail-track-count').textContent = `${pack.tracks.length} faixa(s) incluída(s)`;
+
+      const statusPill = document.getElementById('detail-status-pill');
+      if (statusPill) {
+        if (pack.status === 'building') {
+          statusPill.textContent = 'Em montagem';
+          statusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30';
+        } else {
+          statusPill.textContent = 'Pronto';
+          statusPill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30';
+        }
+      }
+
+      document.getElementById('detail-track-count').textContent = `${pack.tracks.length} faixa(s) • Prévia ${formatSecondsLabel(previewDurationSec)}`;
       document.getElementById('detail-pack-title').textContent = pack.title;
+
       const coverWrap = document.getElementById('detail-pack-cover-wrap');
       const coverImg = document.getElementById('detail-pack-cover-img');
       if (coverWrap && coverImg) {
-        if (pack.coverUrl) {
-          coverImg.src = pack.coverUrl;
+        if (pack.coverUrl || pack.fallbackCover) {
+          coverImg.setAttribute('data-fallback', pack.fallbackCover || '');
+          coverImg.src = pack.coverUrl || pack.fallbackCover;
           coverImg.alt = pack.title;
           coverWrap.classList.remove('hidden');
         } else {
@@ -1384,84 +1679,106 @@
           coverWrap.classList.add('hidden');
         }
       }
+
       document.getElementById('detail-pack-description').textContent = pack.summary;
 
       const cleanUrl = (pack.downloadUrl || '').trim();
       const hintEl = document.getElementById('detail-pack-link-hint');
       hintEl.textContent = cleanUrl
         ? `Link configurado: ${cleanUrl}`
-        : 'Link do pacote: não configurado (clique para testar ou configure em "Configurar Links (Local)")';
+        : 'Link do pacote: não configurado (clique em Baixar Pack Direto para simular o download ou configure em Links)';
 
       const packBtn = document.getElementById('detail-download-pack-btn');
       packBtn.onclick = () => triggerDownloadAction(pack.title, cleanUrl);
 
+      const durLabel = formatSecondsLabel(previewDurationSec);
       const listEl = document.getElementById('detail-tracks-list');
       listEl.innerHTML = pack.tracks.map((track, idx) => {
         const isPlaying = playingTrackId === track.id;
         return `
-          <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:bg-navy-850/50 transition">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <span class="w-7 h-7 rounded-lg bg-navy-950 border border-slate-800 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">
-                ${idx + 1}
-              </span>
+          <div class="px-5 py-3.5 hover:bg-navy-850/50 transition space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-navy-950 border border-slate-800 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">
+                  ${idx + 1}
+                </span>
 
-              <button
-                type="button"
-                onclick="toggleTrackPreview('${pack.id}', '${track.id}')"
-                aria-label="${isPlaying ? 'Parar prévia de ' : 'Ouvir prévia de '} ${escapeHtml(track.title)}"
-                class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition cursor-pointer ${
-                  isPlaying
-                    ? 'bg-cyan-400 text-navy-950'
-                    : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30'
-                }"
-              >
-                ${
-                  isPlaying
-                    ? `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
-                    : `<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
-                }
-              </button>
+                <button
+                  type="button"
+                  onclick="toggleTrackPreview('${pack.id}', '${track.id}')"
+                  aria-label="${isPlaying ? 'Parar prévia de ' : 'Ouvir prévia de '} ${escapeHtml(track.title)}"
+                  class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition cursor-pointer ${
+                    isPlaying
+                      ? 'bg-cyan-400 text-navy-950'
+                      : 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border border-cyan-400/30'
+                  }"
+                >
+                  ${
+                    isPlaying
+                      ? `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`
+                      : `<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
+                  }
+                </button>
 
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">
-                  ${escapeHtml(track.title)}
-                </p>
-                <p class="text-xs text-slate-400 truncate">
-                  ${escapeHtml(track.artist)} • Prévia ${escapeHtml(track.duration)}
-                </p>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-white truncate">
+                    ${escapeHtml(track.title)}
+                  </p>
+                  <p class="text-xs text-slate-400 truncate">
+                    ${escapeHtml(track.artist)} • Prévia ${escapeHtml(durLabel)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 shrink-0 pl-10 sm:pl-0">
+                <button
+                  type="button"
+                  onclick="toggleTrackPreview('${pack.id}', '${track.id}')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                    isPlaying
+                      ? 'bg-cyan-400/20 text-cyan-200 border-cyan-400/40'
+                      : 'bg-navy-850 hover:bg-navy-800 text-slate-200 border-slate-700'
+                  }"
+                >
+                  ${isPlaying ? 'Parar' : 'Prévia'}
+                </button>
+
+                <button
+                  type="button"
+                  onclick="triggerDownloadAction('${escapeHtmlAttr(track.title)}', '${escapeHtmlAttr(cleanUrl)}')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
+                >
+                  Baixar
+                </button>
               </div>
             </div>
 
-            <div class="flex items-center justify-end gap-2 shrink-0 pl-10 sm:pl-0">
-              <button
-                type="button"
-                onclick="toggleTrackPreview('${pack.id}', '${track.id}')"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                  isPlaying
-                    ? 'bg-cyan-400/20 text-cyan-200 border-cyan-400/40'
-                    : 'bg-navy-850 hover:bg-navy-800 text-slate-200 border-slate-700'
-                }"
-              >
-                ${isPlaying ? 'Parar' : 'Prévia'}
-              </button>
-
-              <button
-                type="button"
-                onclick="triggerDownloadAction('${escapeHtmlAttr(track.title)} - ${escapeHtmlAttr(track.artist)}', '${escapeHtmlAttr((track.previewUrl || cleanUrl).trim())}')"
-                class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-navy-950 transition cursor-pointer"
-              >
-                Baixar
-              </button>
+            <!-- Barra de progresso em tempo real da prévia -->
+            <div id="progress-wrap-${track.id}" class="${isPlaying ? '' : 'hidden'} pl-10 sm:pl-11 pr-1 space-y-1">
+              <div class="w-full h-1.5 rounded-full bg-navy-950 border border-slate-800 overflow-hidden">
+                <div
+                  id="progress-bar-${track.id}"
+                  class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-none"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span id="progress-time-${track.id}" class="font-medium text-cyan-300">0:00 / ${escapeHtml(durLabel)}</span>
+                <span>Web Audio API</span>
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
       updatePlayingStatusLabel();
+      if (playingTrackId) {
+        startProgressLoop(playingTrackId);
+      }
     }
 
     /* =====================================================================
-       PRÉVIA SONORA SIMPLES (WEB AUDIO API SEM ERROS + URL OPCIONAL)
+       PRÉVIA SONORA VIA WEB AUDIO API + BARRA DE PROGRESSO EM TEMPO REAL
        ===================================================================== */
     function toggleTrackPreview(packId, trackId) {
       if (playingTrackId === trackId) {
@@ -1476,41 +1793,24 @@
       if (!track) return;
 
       playingTrackId = track.id;
+      previewStartTimeMs = performance.now();
+      previewTotalDurationMs = previewDurationSec * 1000;
+
       updatePlayingStatusLabel(track.title);
       if (selectedPackId) renderPackDetail(selectedPackId);
-
-      const customUrl = (track.previewUrl || '').trim();
-      if (customUrl) {
-        try {
-          htmlAudio = new Audio(customUrl);
-          htmlAudio.onended = () => stopPreview();
-          htmlAudio.onerror = () => {
-            // Fallback seguro para Web Audio API se a URL externa falhar ou bloquear CORS
-            htmlAudio = null;
-            startSynthPreview(track.freq || 261.63);
-          };
-          const playPromise = htmlAudio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {
-              htmlAudio = null;
-              startSynthPreview(track.freq || 261.63);
-            });
-          }
-          return;
-        } catch (err) {
-          console.warn('Falha ao iniciar áudio externo, usando Web Audio API:', err);
-        }
-      }
-
-      startSynthPreview(track.freq || 261.63);
+      startSynthPreview(track.freq || 261.63, previewDurationSec);
+      startProgressLoop(track.id);
     }
 
-    function startSynthPreview(baseFreq) {
+    function startSynthPreview(baseFreq, durationSec) {
+      const sec = Number(durationSec) || previewDurationSec || 8;
+      const ms = sec * 1000;
+
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) {
-          showToast('Prévia simulada: seu navegador não suporta Web Audio API.', 'info');
-          synthTimer = setTimeout(() => stopPreview(), 3000);
+          showToast(`Prévia simulada (${sec}s): Web Audio API indisponível neste navegador.`, 'info');
+          synthTimer = setTimeout(() => stopPreview(), ms);
           return;
         }
 
@@ -1527,46 +1827,71 @@
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
 
-        // Envelope suave para evitar estalos no início e no fim
         const now = audioCtx.currentTime;
+        const fadeOutAt = now + Math.max(0.25, sec - 0.15);
+        const stopAt = now + sec + 0.05;
+
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 29.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, fadeOutAt);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 30.05);
+        osc.stop(stopAt);
 
         synthNodes = { osc, gain };
         osc.onended = () => {
           if (playingTrackId) stopPreview();
         };
 
-        // Segurança de parada automática após 5 segundos
         synthTimer = setTimeout(() => {
           if (playingTrackId) stopPreview();
-        }, 30000);
+        }, ms);
       } catch (err) {
         console.warn('Erro na prévia Web Audio API:', err);
-        synthTimer = setTimeout(() => stopPreview(), 30000);
+        synthTimer = setTimeout(() => stopPreview(), ms);
+      }
+    }
+
+    function startProgressLoop(trackId) {
+      cancelProgressLoop();
+
+      const step = (now) => {
+        if (!playingTrackId || playingTrackId !== trackId) return;
+        const elapsed = Math.max(0, now - previewStartTimeMs);
+        const pct = Math.min(100, (elapsed / previewTotalDurationMs) * 100);
+        const elapsedSec = Math.min(previewDurationSec, Math.floor(elapsed / 1000));
+
+        const barEl = document.getElementById(`progress-bar-${trackId}`);
+        const timeEl = document.getElementById(`progress-time-${trackId}`);
+
+        if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
+        if (timeEl) timeEl.textContent = `${formatSecondsLabel(elapsedSec)} / ${formatSecondsLabel(previewDurationSec)}`;
+
+        if (elapsed < previewTotalDurationMs) {
+          progressRafId = requestAnimationFrame(step);
+        }
+      };
+
+      progressRafId = requestAnimationFrame(step);
+    }
+
+    function cancelProgressLoop() {
+      if (progressRafId) {
+        cancelAnimationFrame(progressRafId);
+        progressRafId = null;
       }
     }
 
     function stopPreview() {
+      const previousTrackId = playingTrackId;
       playingTrackId = null;
+      cancelProgressLoop();
 
       if (synthTimer) {
         clearTimeout(synthTimer);
         synthTimer = null;
-      }
-
-      if (htmlAudio) {
-        try {
-          htmlAudio.pause();
-          htmlAudio.currentTime = 0;
-        } catch (_) {}
-        htmlAudio = null;
       }
 
       if (synthNodes) {
@@ -1576,6 +1901,11 @@
           synthNodes.gain.disconnect();
         } catch (_) {}
         synthNodes = null;
+      }
+
+      if (previousTrackId) {
+        const barEl = document.getElementById(`progress-bar-${previousTrackId}`);
+        if (barEl) barEl.style.width = '0%';
       }
 
       updatePlayingStatusLabel();
@@ -1588,14 +1918,14 @@
       const label = document.getElementById('playing-status-label');
       if (!label) return;
       if (trackTitle) {
-        label.textContent = `Tocando prévia: ${trackTitle}`;
+        label.textContent = `Tocando prévia (${formatSecondsLabel(previewDurationSec)}): ${trackTitle}`;
       } else {
         label.textContent = 'Nenhuma prévia tocando';
       }
     }
 
     /* =====================================================================
-       AÇÃO DE DOWNLOAD (LINK CONFIGURADO OU SIMULAÇÃO LOCAL)
+       DOWNLOAD DIRETO OU SIMULAÇÃO LOCAL
        ===================================================================== */
     function triggerDownloadAction(itemLabel, url) {
       const clean = (url || '').trim();
@@ -1605,17 +1935,31 @@
           if (!opened) {
             window.location.href = clean;
           }
-          showToast(`Abrindo link de "${itemLabel}"...`, 'success');
+          showToast(`Download direto iniciado para "${itemLabel}".`, 'success');
         } catch (err) {
-          showToast('Não foi possível abrir o link. Verifique se a URL é válida.', 'error');
+          showToast('Não foi possível abrir o link de download.', 'error');
         }
         return;
       }
 
-      showToast(
-        `Modo teste local: nenhum link configurado para "${itemLabel}". Use "Configurar Links (Local)".`,
-        'info'
-      );
+      try {
+        const conteudo = `RGP Music Studio — Pack de Músicas\nItem: ${itemLabel}\nStatus: Simulação local de download direto.\n`;
+        const blob = new Blob([conteudo], { type: 'text/plain;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        const slug = String(itemLabel || 'pack')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+        a.download = `${slug || 'rgp-music-studio'}-pack.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      } catch (_) {}
+
+      showToast(`Download direto disparado para "${itemLabel}" (modo teste).`, 'success');
     }
 
     /* =====================================================================
@@ -1623,10 +1967,8 @@
        ===================================================================== */
     function openLinksModal() {
       const packContainer = document.getElementById('modal-pack-links-container');
-      const trackContainer = document.getElementById('modal-track-previews-container');
-
       packContainer.innerHTML = packsData.map((pack) => `
-        <div class="rounded-xl bg-navy-950/70 border border-slate-800 p-3 space-y-1.5">
+        <div class="rounded-xl bg-navy-950/75 border border-slate-800 p-3 space-y-1.5">
           <label for="input-pack-${pack.id}" class="block text-xs font-bold text-slate-200">
             ${escapeHtml(pack.title)}
           </label>
@@ -1640,23 +1982,6 @@
         </div>
       `).join('');
 
-      // Exibe as primeiras 6 faixas para edição rápida e limpa sem sobrecarregar o modal
-      const sampleTracks = packsData.flatMap((p) => p.tracks).slice(0, 6);
-      trackContainer.innerHTML = sampleTracks.map((track) => `
-        <div class="rounded-xl bg-navy-950/70 border border-slate-800 p-3 space-y-1.5">
-          <label for="input-track-${track.id}" class="block text-xs font-semibold text-slate-200">
-            ${escapeHtml(track.title)} <span class="text-slate-400 font-normal">— ${escapeHtml(track.artist)}</span>
-          </label>
-          <input
-            type="url"
-            id="input-track-${track.id}"
-            value="${escapeHtmlAttr(track.previewUrl || '')}"
-            placeholder="https://exemplo.com/previa.mp3 (opcional)"
-            class="w-full px-3 py-2 rounded-lg text-xs bg-navy-900 text-white placeholder-slate-500 border border-slate-700 focus:outline-none focus:border-cyan-400"
-          />
-        </div>
-      `).join('');
-
       document.getElementById('links-modal').classList.remove('hidden');
     }
 
@@ -1665,26 +1990,10 @@
     }
 
     function saveLocalLinks() {
-      const sampleTracks = packsData.flatMap((p) => p.tracks).slice(0, 6);
-      const trackUrlMap = {};
-
-      sampleTracks.forEach((track) => {
-        const input = document.getElementById(`input-track-${track.id}`);
-        if (input) {
-          trackUrlMap[track.id] = input.value.trim();
-        }
-      });
-
       packsData = packsData.map((pack) => {
         const packInput = document.getElementById(`input-pack-${pack.id}`);
         const downloadUrl = packInput ? packInput.value.trim() : (pack.downloadUrl || '');
-        const updatedTracks = pack.tracks.map((tr) => ({
-          ...tr,
-          previewUrl: Object.prototype.hasOwnProperty.call(trackUrlMap, tr.id)
-            ? trackUrlMap[tr.id]
-            : (tr.previewUrl || '')
-        }));
-        return { ...pack, downloadUrl, tracks: updatedTracks };
+        return { ...pack, downloadUrl };
       });
 
       if (persistLinksToStorage()) {
@@ -1702,33 +2011,33 @@
       } catch (_) {}
       packsData = JSON.parse(JSON.stringify(DEFAULT_PACKS));
       openLinksModal();
-      showToast('Links restaurados para o padrão de teste.', 'info');
+      showToast('Links restaurados para o padrão.', 'info');
       if (!document.getElementById('screen-panel').classList.contains('hidden')) {
         renderActiveTab();
       }
     }
 
     /* =====================================================================
-       NOTIFICAÇÕES DISCRETAS E UTILITÁRIOS
+       NOTIFICAÇÕES TOAST & UTILITÁRIOS
        ===================================================================== */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
 
       const palette = {
-        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
-        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
-        info: 'bg-navy-900/95 border-cyan-500/40 text-slate-100'
+        success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-400/50 text-rose-200',
+        info: 'bg-navy-900/95 border-cyan-400/40 text-slate-100'
       };
 
       const toast = document.createElement('div');
-      toast.className = `toast-anim pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm shadow-xl ${palette[type] || palette.info}`;
+      toast.className = `toast-anim pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-xl ${palette[type] || palette.info}`;
       toast.textContent = message;
       container.appendChild(toast);
 
       setTimeout(() => {
         toast.remove();
-      }, 3600);
+      }, 3500);
     }
 
     function escapeHtml(str) {
@@ -1743,7 +2052,6 @@
       return escapeHtml(str).replace(/'/g, '&#39;');
     }
 
-    // Fecha modal com a tecla Escape
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         closeLinksModal();
