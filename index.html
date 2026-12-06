@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RGP Music Studio — Pack de Músicas</title>
-  <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -53,11 +51,10 @@
 </head>
 <body class="min-h-screen flex flex-col bg-navy-950 text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
 
-  <!-- Player de áudio HTML5 nativo oculto para amostras locais em MP3 (amostras/<estilo>.mp3) -->
   <audio id="style-native-audio" preload="none" class="hidden"></audio>
 
   <!-- =====================================================================
-       VITRINE INICIAL PÚBLICA (ZERO EXPOSIÇÃO DE ADM)
+       VITRINE INICIAL PÚBLICA
        ===================================================================== -->
   <section id="view-vitrine" class="flex-1 flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-navy-850/80 via-navy-950 to-navy-950">
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80">
@@ -353,165 +350,174 @@
         </div>
       </aside>
 
-      <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
-        <div id="workspace-filter-bar" class="rounded-2xl bg-navy-900/95 border border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-slate-400 mr-1">Filtrar packs:</span>
-            <button
-              type="button"
-              data-action="set-status-filter"
-              data-status="all"
-              id="filter-btn-all"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
-            >
-              Todos
-            </button>
-            <button
-              type="button"
-              data-action="set-status-filter"
-              data-status="ready"
-              id="filter-btn-ready"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
-            >
-              Prontos
-            </button>
-            <button
-              type="button"
-              data-action="set-status-filter"
-              data-status="building"
-              id="filter-btn-building"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
-            >
-              Em montagem
-            </button>
-          </div>
-
-          <span class="text-xs text-slate-400">
-            RGP Music Studio • Pacotes Masterizados
-          </span>
-        </div>
-
-        <div id="workspace-grid-view" class="space-y-6">
-          <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-card-glow">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
-                  RGP Music Studio • Packs do Estúdio
-                </span>
-                <span class="text-xs text-slate-400">Arquivo master (.zip) + repertório completo</span>
-              </div>
-              <h1 id="workspace-heading" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                Packs do <span class="text-cyan-400">Estúdio</span>
-              </h1>
-              <p id="workspace-subheading" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                Packs selecionados e montados pelo RGP Music Studio. Abra qualquer pack para ouvir prévias direto na página ou baixar o pacote completo (.zip).
-              </p>
+      <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-8">
+        <div class="space-y-6">
+          <div id="workspace-filter-bar" class="rounded-2xl bg-navy-900/95 border border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-400 mr-1">Filtrar packs:</span>
+              <button
+                type="button"
+                data-action="set-status-filter"
+                data-status="all"
+                id="filter-btn-all"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                data-action="set-status-filter"
+                data-status="ready"
+                id="filter-btn-ready"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
+              >
+                Prontos
+              </button>
+              <button
+                type="button"
+                data-action="set-status-filter"
+                data-status="building"
+                id="filter-btn-building"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer"
+              >
+                Em montagem
+              </button>
             </div>
 
-            <div class="text-xs text-slate-300 bg-navy-950/90 border border-slate-800 rounded-xl px-4 py-2.5 self-start sm:self-center shrink-0">
-              <span id="workspace-count" class="font-extrabold text-cyan-300">0</span> pack(s)
-            </div>
-          </div>
-
-          <div id="workspace-packs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-        </div>
-
-        <div id="workspace-pack-detail" class="hidden space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              data-action="back-from-detail"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 hover:bg-navy-850 text-slate-200 border border-slate-700/80 transition inline-flex items-center gap-2 cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-              <span>Voltar aos Packs</span>
-            </button>
-
-            <span id="detail-style-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
-              Românticas
+            <span class="text-xs text-slate-400">
+              RGP Music Studio • Pacotes Masterizados
             </span>
           </div>
 
-          <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-card-glow">
-            <div class="space-y-2.5 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span id="detail-status-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
-                  PRONTO PARA BAIXAR
-                </span>
-                <span id="detail-tracks-total-label" class="text-xs font-semibold text-cyan-300">
-                  20 Faixas
-                </span>
+          <div id="workspace-grid-view" class="space-y-6">
+            <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-card-glow">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+                    RGP Music Studio • Packs do Estúdio
+                  </span>
+                  <span class="text-xs text-slate-400">Arquivo master (.zip) + repertório completo</span>
+                </div>
+                <h1 id="workspace-heading" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  Packs do <span class="text-cyan-400">Estúdio</span>
+                </h1>
+                <p id="workspace-subheading" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                  Packs selecionados e montados pelo RGP Music Studio. Abra qualquer pack para ouvir prévias direto na página ou baixar o pacote completo (.zip).
+                </p>
               </div>
 
-              <h2 id="detail-pack-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                Românticas Inesquecíveis — Internacionais Vol. 01
-              </h2>
-
-              <p id="detail-pack-summary" class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-                Coletânea completa distribuída em arquivo master .zip para economizar espaço no Google Drive e facilitar o download completo.
-              </p>
-
-              <p id="detail-direct-url-preview" class="text-[11px] text-slate-400 break-all">
-                Link direto (.zip): —
-              </p>
+              <div class="text-xs text-slate-300 bg-navy-950/90 border border-slate-800 rounded-xl px-4 py-2.5 self-start sm:self-center shrink-0">
+                <span id="workspace-count" class="font-extrabold text-cyan-300">0</span> pack(s)
+              </div>
             </div>
 
-            <div class="flex flex-col items-stretch sm:items-end gap-2.5 shrink-0">
+            <div id="workspace-packs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch"></div>
+          </div>
+
+          <div id="workspace-pack-detail" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
-                id="detail-download-master-btn"
-                data-action="download-pack"
-                data-pack-id="pack-romanticas-internacionais-vol-01"
-                class="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                data-action="back-from-detail"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 hover:bg-navy-850 text-slate-200 border border-slate-700/80 transition inline-flex items-center gap-2 cursor-pointer"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
-                <span>BAIXAR PACK COMPLETO (.ZIP)</span>
+                <span>Voltar aos Packs</span>
               </button>
 
-              <div data-download-feedback="detail-pack" class="hidden w-full max-w-sm rounded-xl bg-navy-950 border border-emerald-400/35 p-3 text-xs space-y-1"></div>
-            </div>
-          </div>
-
-          <div id="detail-optional-playlist-card" class="hidden rounded-2xl bg-navy-900 border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-card-glow">
-            <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
-                Playlist Completa no YouTube (Atalho Extra)
-              </p>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Ouça a sequência completa ou use os botões individuais abaixo para ouvir sem sair desta página.
-              </p>
-            </div>
-            <a
-              id="detail-youtube-playlist-link"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-400/30 transition inline-flex items-center gap-1.5"
-            >
-              <span>Abrir Playlist no YouTube</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14m-4 0H5a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 002-2v-1" />
-              </svg>
-            </a>
-          </div>
-
-          <div class="rounded-2xl bg-navy-900 border border-slate-800 overflow-hidden shadow-card-glow">
-            <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm sm:text-base font-extrabold text-white">
-                Repertório Completo do Pack
-              </h3>
-              <span class="text-xs text-slate-400">
-                Prévia embutida na página • Download completo em <code class="text-slate-200">.zip</code>
+              <span id="detail-style-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+                Românticas
               </span>
             </div>
 
-            <div id="detail-tracks-container" class="divide-y divide-slate-800/80"></div>
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-card-glow">
+              <div class="space-y-2.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="detail-status-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                    PRONTO PARA BAIXAR
+                  </span>
+                  <span id="detail-tracks-total-label" class="text-xs font-semibold text-cyan-300">
+                    20 Faixas
+                  </span>
+                </div>
+
+                <h2 id="detail-pack-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  Românticas Inesquecíveis — Internacionais Vol. 01
+                </h2>
+
+                <p id="detail-pack-summary" class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                  Coletânea completa distribuída em arquivo master .zip para economizar espaço no Google Drive e facilitar o download completo.
+                </p>
+
+                <p id="detail-direct-url-preview" class="text-[11px] text-slate-400 break-all">
+                  Link direto (.zip): —
+                </p>
+              </div>
+
+              <div class="flex flex-col items-stretch sm:items-end gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  id="detail-download-master-btn"
+                  data-action="download-pack"
+                  data-pack-id="pack-romanticas-internacionais-vol-01"
+                  class="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-emerald-400 hover:bg-emerald-300 text-navy-950 transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>BAIXAR PACK COMPLETO (.ZIP)</span>
+                </button>
+
+                <div data-download-feedback="detail-pack" class="hidden w-full max-w-sm rounded-xl bg-navy-950 border border-emerald-400/35 p-3 text-xs space-y-1"></div>
+              </div>
+            </div>
+
+            <div id="detail-optional-playlist-card" class="hidden rounded-2xl bg-navy-900 border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-card-glow">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">
+                  Playlist Completa no YouTube (Atalho Extra)
+                </p>
+                <p class="text-xs text-slate-300 mt-0.5">
+                  Ouça a sequência completa ou use os botões individuais abaixo para ouvir sem sair desta página.
+                </p>
+              </div>
+              <a
+                id="detail-youtube-playlist-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-850 hover:bg-navy-800 text-cyan-300 border border-cyan-400/30 transition inline-flex items-center gap-1.5"
+              >
+                <span>Abrir Playlist no YouTube</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14m-4 0H5a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 002-2v-1" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 overflow-hidden shadow-card-glow">
+              <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-white">
+                  Repertório Completo do Pack
+                </h3>
+                <span class="text-xs text-slate-400">
+                  Prévia embutida na página • Download completo em <code class="text-slate-200">.zip</code>
+                </span>
+              </div>
+
+              <div id="detail-tracks-container" class="divide-y divide-slate-800/80"></div>
+            </div>
           </div>
         </div>
+
+        <footer class="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 select-none">
+          <span>
+            <strong data-adm-trigger="true" class="font-semibold text-slate-300 cursor-pointer">RGP MUSIC STUDIO</strong> — Catálogo oficial de packs musicais.
+          </span>
+          <span>Clique no título do estúdio para abrir o painel ADM.</span>
+        </footer>
       </main>
     </div>
   </section>
@@ -674,7 +680,6 @@
     aria-labelledby="adm-panel-title"
   >
     <div class="w-full max-w-5xl max-h-[90vh] rounded-2xl bg-navy-900 border border-cyan-400/35 shadow-2xl overflow-hidden flex flex-col">
-      <!-- Cabeçalho do Painel ADM -->
       <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-navy-950/70">
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 block">
@@ -703,7 +708,6 @@
         </div>
       </div>
 
-      <!-- Abas do Painel ADM -->
       <div class="px-5 pt-3 border-b border-slate-800 flex flex-wrap items-center gap-2 bg-navy-900">
         <button
           type="button"
@@ -734,9 +738,7 @@
         </button>
       </div>
 
-      <!-- Corpo Rolável do Painel ADM -->
       <div class="p-5 overflow-y-auto space-y-6 flex-1">
-        <!-- ABA 1: PACKS & LINKS .ZIP -->
         <div id="adm-section-packs" class="space-y-5">
           <form id="adm-pack-form" class="rounded-2xl bg-navy-950/90 border border-slate-800 p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between gap-2">
@@ -816,7 +818,7 @@
                 <input
                   type="url"
                   id="adm-pack-zip-url"
-                  placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                  placeholder="https://drive.google.com/uc?export=download&id=..."
                   class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-navy-900 text-white border border-slate-700 focus:outline-none focus:border-cyan-400"
                 />
               </div>
@@ -859,7 +861,6 @@
           <div id="adm-packs-list" class="space-y-3"></div>
         </div>
 
-        <!-- ABA 2: FAIXAS & PRÉVIAS YOUTUBE -->
         <div id="adm-section-tracks" class="hidden space-y-5">
           <div class="rounded-2xl bg-navy-950/90 border border-slate-800 p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -932,7 +933,6 @@
           </div>
         </div>
 
-        <!-- ABA 3: EXPORTAR / IMPORTAR JSON -->
         <div id="adm-section-backup" class="hidden space-y-4">
           <div class="rounded-2xl bg-navy-950/90 border border-slate-800 p-4 sm:p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -971,14 +971,13 @@
     </div>
   </div>
 
-  <!-- Container de Notificações (Toast) -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
   <script>
     (() => {
       'use strict';
 
-      const STORAGE_KEY = 'rgp_music_studio_catalog_v1';
+      const STORAGE_KEY = 'rgp_music_studio_catalog_v2';
       const ADM_PASS_HASH_FALLBACK = 'rgp2026';
 
       const STYLES_META = [
@@ -1028,7 +1027,7 @@
             status: 'ready',
             badge: 'Master .ZIP • 20 Faixas',
             summary: 'Seleção romântica internacional com clássicos inesquecíveis reunidos em arquivo master .zip para download rápido e prático.',
-            zipUrl: 'https://drive.google.com/uc?export=download&id=SUBSTITUA_PELO_ID_DO_ZIP',
+            zipUrl: 'https://drive.google.com/uc?export=download&id=1ROMANTICAS_VOL01_EXEMPLO',
             playlistUrl: '',
             tracks: [
               { id: 't-01', title: "I'll Make Love To You", artist: 'Boyz II Men', youtubeUrl: '' },
@@ -1060,7 +1059,7 @@
             status: 'ready',
             badge: 'Master .ZIP • 6 Faixas',
             summary: 'Repertório sertanejo com emoção, arranjos encorpados e refrões diretos para web rádio, repertório ou audição.',
-            zipUrl: '',
+            zipUrl: 'https://drive.google.com/uc?export=download&id=1SERTANEJO_VOL01_EXEMPLO',
             playlistUrl: '',
             tracks: [
               { id: 's-01', title: 'Duas e Meia da Manhã', artist: 'Rômulo Gomes | Sertanejo Autoral', youtubeUrl: '' },
@@ -1084,34 +1083,6 @@
               { id: 'p-01', title: 'Chama no Grave', artist: 'RGP Music Studio', youtubeUrl: '' },
               { id: 'p-02', title: 'Solta o Som na Pista', artist: 'RGP Music Studio', youtubeUrl: '' },
               { id: 'p-03', title: 'Noite de Piseiro', artist: 'RGP Music Studio', youtubeUrl: '' }
-            ]
-          },
-          {
-            id: 'pack-deep-house-lounge-vol-01',
-            title: 'Deep House & Sunset Groove — Vol. 01',
-            style: 'Deep House',
-            status: 'building',
-            badge: 'Em Montagem',
-            summary: 'Seleção em montagem com linhas de baixo fluidas, pads envolventes e dinâmica elegante.',
-            zipUrl: '',
-            playlistUrl: '',
-            tracks: [
-              { id: 'd-01', title: 'Midnight Horizon', artist: 'RGP Music Studio', youtubeUrl: '' },
-              { id: 'd-02', title: 'Velvet Pulse', artist: 'RGP Music Studio', youtubeUrl: '' }
-            ]
-          },
-          {
-            id: 'pack-brazilian-bass-club-vol-01',
-            title: 'Brazilian Bass & Sub — Vol. 01',
-            style: 'Brazilian Bass',
-            status: 'building',
-            badge: 'Em Montagem',
-            summary: 'Pack em montagem focado em graves marcantes, tensão rítmica e energia de pista.',
-            zipUrl: '',
-            playlistUrl: '',
-            tracks: [
-              { id: 'b-01', title: 'Subzero Frequency', artist: 'RGP Music Studio', youtubeUrl: '' },
-              { id: 'b-02', title: 'Bassline Pressure', artist: 'RGP Music Studio', youtubeUrl: '' }
             ]
           }
         ]
@@ -1563,7 +1534,7 @@
           const zipReady = isDirectZipReady(pack.zipUrl);
 
           return `
-            <article class="rounded-2xl bg-navy-900 border border-slate-800 hover:border-cyan-400/40 p-5 flex flex-col justify-between gap-4 shadow-card-glow transition">
+            <article class="h-full rounded-2xl bg-navy-900 border border-slate-800 hover:border-cyan-400/40 p-5 flex flex-col justify-between gap-4 shadow-card-glow transition">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isReady ? 'bg-emerald-400/15 text-emerald-300 border border-emerald-400/30' : 'bg-amber-400/15 text-amber-300 border border-amber-400/30'}">
@@ -1576,7 +1547,7 @@
                 <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(pack.summary || '')}</p>
               </div>
 
-              <div class="space-y-2 pt-2 border-t border-slate-800/80">
+              <div class="space-y-2 pt-3 border-t border-slate-800/80">
                 <div class="grid grid-cols-2 gap-2">
                   <button
                     type="button"
